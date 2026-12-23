@@ -5,7 +5,7 @@
   --accent: #ff6b1a;
   --accent-soft: rgba(255, 107, 26, 0.16);
   --text: #f5f2eb;
-  --muted: #b8b0a8;
+  --muted: #c2bab2;
   --border: #2c2833;
   --hero-grad: radial-gradient(circle at top, #351908, #19171e 75%);
   --nav-bg: rgba(15, 14, 17, 0.94);
@@ -35,7 +35,7 @@
 body {
   background: var(--bg);
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.75;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -44,13 +44,9 @@ body {
 
 .progress-bar {
   position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0%;
+  top: 0; left: 0; height: 3px; width: 0%;
   background: var(--accent);
   z-index: 300;
-  transition: width 0.1s linear;
 }
 
 .navbar {
@@ -60,385 +56,190 @@ body {
   padding: 0.85rem 5%;
   background: var(--nav-bg);
   border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  flex-wrap: wrap;
-  gap: 0.7rem;
+  position: sticky; top: 0; z-index: 100;
+  flex-wrap: wrap; gap: 0.7rem;
   backdrop-filter: blur(8px);
 }
 
 .logo {
   font-family: "Rozha One", "Noto Sans Devanagari", serif;
-  font-size: 1.55rem;
-  color: var(--accent);
-  cursor: pointer;
-  letter-spacing: 0.5px;
+  font-size: 1.55rem; color: var(--accent); cursor: pointer;
 }
 
-.nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
+.nav-links { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 
 .nav-btn {
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--text);
-  padding: 0.4rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  background: transparent; border: 1px solid transparent;
+  color: var(--text); padding: 0.4rem 0.75rem;
+  border-radius: 6px; font-size: 0.9rem; font-weight: 500; cursor: pointer;
 }
-
 .nav-btn:hover { color: var(--accent); }
-.nav-btn.active {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-color: var(--accent);
-}
+.nav-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
-.nav-actions {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
+.nav-actions { display: flex; gap: 0.5rem; align-items: center; }
 .icon-btn {
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 0.38rem 0.65rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.95rem;
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  padding: 0.38rem 0.65rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem;
 }
-
 .lang-btn {
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 0.44rem 0.95rem;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
+  background: var(--accent); color: #fff; border: none;
+  padding: 0.44rem 0.95rem; border-radius: 6px; font-weight: 600; cursor: pointer;
 }
 
 .container {
-  max-width: 1120px;
+  max-width: 900px;
   width: 100%;
   margin: 0 auto;
-  padding: 2rem 1.5rem 3rem;
+  padding: 2rem 1.5rem 3.5rem;
   flex: 1;
 }
 
-.view {
-  display: none;
-  animation: fadeIn 0.28s ease;
-}
-
+.view { display: none; animation: fadeIn 0.25s ease; }
 .view.active { display: block; }
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
 .hero {
-  text-align: center;
-  padding: 4rem 1.5rem 3.5rem;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--hero-grad);
-  margin-bottom: 1.8rem;
+  text-align: center; padding: 4rem 1.5rem 3.2rem;
+  border-radius: 16px; border: 1px solid var(--border);
+  background: var(--hero-grad); margin-bottom: 1.8rem;
 }
-
 .hero-tag {
-  display: inline-block;
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 0.25rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  margin-bottom: 0.9rem;
+  display: inline-block; background: var(--accent-soft); color: var(--accent);
+  padding: 0.25rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.9rem;
 }
+.hero h1 { font-family: "Rozha One", "Noto Sans Devanagari", serif; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.7rem; line-height: 1.2; }
+.hero p { color: var(--muted); font-size: 1.05rem; max-width: 650px; margin: 0 auto 1.8rem; }
+.hero-btns { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
 
-.hero h1 {
-  font-family: "Rozha One", "Noto Sans Devanagari", serif;
-  font-size: clamp(2rem, 5vw, 3rem);
-  margin-bottom: 0.7rem;
-  line-height: 1.2;
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 1.04rem;
-  max-width: 680px;
-  margin: 0 auto 1.8rem;
-}
-
-.hero-btns {
-  display: flex;
-  justify-content: center;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-}
-
-.cta-btn {
-  display: inline-block;
-  background: var(--accent);
-  color: #fff;
-  padding: 0.72rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-
-.cta-btn:hover { opacity: 0.9; }
-
-.ghost-btn {
-  display: inline-block;
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 0.72rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
+.cta-btn { background: var(--accent); color: #fff; padding: 0.72rem 1.5rem; border-radius: 8px; font-weight: 600; border: none; cursor: pointer; }
+.ghost-btn { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 0.72rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
 .ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
 
 .stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  margin-bottom: 1.8rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.9rem; margin-bottom: 1.8rem;
 }
-
 .stat-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.2rem;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  flex: 1 1 180px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.1rem; text-align: center; cursor: pointer;
 }
+.stat-card:hover { border-color: var(--accent); }
+.stat-icon { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+.stat-card h3 { font-size: 1.15rem; color: var(--accent); }
+.stat-card p { color: var(--muted); font-size: 0.86rem; }
 
-.stat-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
+.spotlight-card, .rajmudra-card, .quiz-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: 12px; padding: 1.5rem;
 }
-
-.stat-icon { font-size: 1.6rem; display: block; margin-bottom: 0.35rem; }
-.stat-card h3 { font-size: 1.2rem; color: var(--accent); }
-.stat-card p { color: var(--muted); font-size: 0.88rem; }
-
-.spotlight-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: 12px;
-  padding: 1.5rem;
-}
-
-.spotlight-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-
-.spotlight-card h3 { margin-bottom: 0.4rem; font-size: 1.2rem; }
-.spotlight-card p { color: var(--muted); font-size: 0.96rem; }
+.spotlight-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
 
 h2 {
   font-family: "Rozha One", "Noto Sans Devanagari", serif;
-  font-size: 1.9rem;
-  margin-bottom: 0.4rem;
-  border-left: 4px solid var(--accent);
-  padding-left: 0.8rem;
+  font-size: 2rem; margin-bottom: 0.4rem;
+  border-left: 4px solid var(--accent); padding-left: 0.8rem;
+}
+.sub-heading { font-size: 1.25rem; margin: 2rem 0 1rem; color: var(--accent); }
+.section-hint { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.3rem; }
+
+/* VERTICAL STORYTELLING TIMELINE (NO GRID!) */
+.timeline-stream {
+  position: relative;
+  border-left: 3px solid var(--accent);
+  margin-left: 0.8rem;
+  padding-left: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
 }
 
-.sub-heading {
-  font-size: 1.2rem;
-  margin: 2rem 0 1rem;
-  color: var(--accent);
-}
-
-.section-hint {
-  color: var(--muted);
-  font-size: 0.92rem;
-  margin-bottom: 1.2rem;
-}
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-  gap: 1.1rem;
-}
-
-.two-col-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.2rem;
-}
-
-.card, .quiz-card, .rajmudra-card {
+.story-item {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 1.35rem;
+  padding: 1.5rem 1.7rem;
 }
 
-.rajmudra-card {
-  margin-top: 1rem;
-  border-left: 4px solid var(--accent);
-  text-align: center;
+.story-item::before {
+  content: "";
+  position: absolute;
+  left: -2.42rem;
+  top: 1.65rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
 }
 
-.rajmudra-card .shloka {
-  font-size: 1.22rem;
-  font-weight: 700;
-  color: var(--accent);
+.story-item h3 {
+  font-size: 1.28rem;
   margin-bottom: 0.5rem;
+  color: var(--text);
 }
 
-.card.clickable {
-  cursor: pointer;
-  transition: transform 0.16s ease, border-color 0.16s ease;
+.story-item p {
+  color: var(--muted);
+  font-size: 0.99rem;
+  line-height: 1.8;
+  margin-bottom: 0.6rem;
 }
 
-.card.clickable:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
+.story-meta {
+  font-size: 0.88rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 0.4rem;
 }
+
+/* CLEAN VERTICAL LIST FOR FORTS, HEROES, ADMIN */
+.cards-grid, .two-col-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+}
+
+.card h3 { font-size: 1.18rem; margin-bottom: 0.35rem; }
+.card p { color: var(--muted); font-size: 0.97rem; line-height: 1.75; }
 
 .year-badge {
-  display: inline-block;
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 0.2rem 0.65rem;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
+  display: inline-block; background: var(--accent-soft); color: var(--accent);
+  padding: 0.18rem 0.65rem; border-radius: 4px; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.55rem;
 }
 
-.card h3 { margin-bottom: 0.35rem; font-size: 1.08rem; }
-.card p { color: var(--muted); font-size: 0.93rem; }
+.rajmudra-card { text-align: center; margin-top: 1rem; }
+.rajmudra-card .shloka { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
 
-.forts-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-bottom: 1.2rem;
-}
-
-.filter-bar {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.2rem;
-}
-
+.forts-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem; }
+.filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
 .filter-btn {
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 0.42rem 0.9rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.88rem;
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  padding: 0.42rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.88rem;
 }
-
-.filter-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .search-input {
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 0.5rem 0.9rem;
-  border-radius: 6px;
-  min-width: 220px;
-  outline: none;
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  padding: 0.5rem 0.9rem; border-radius: 6px; min-width: 220px; outline: none;
 }
-
-.search-input:focus { border-color: var(--accent); }
 
 .quiz-option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: var(--opt-bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 0.72rem 1rem;
-  border-radius: 8px;
-  margin-top: 0.6rem;
-  cursor: pointer;
-  font-size: 0.95rem;
+  display: block; width: 100%; text-align: left;
+  background: var(--opt-bg); color: var(--text); border: 1px solid var(--border);
+  padding: 0.72rem 1rem; border-radius: 8px; margin-top: 0.6rem; cursor: pointer; font-size: 0.95rem;
 }
-
-.quiz-option:hover { border-color: var(--accent); }
 .quiz-option.correct { background: #1e5230; border-color: #2ecc71; color: #fff; }
 .quiz-option.wrong { background: #642121; border-color: #e74c3c; color: #fff; }
 
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.78);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem;
-  z-index: 200;
-}
-
 .modal.hidden { display: none; }
-
-.modal-content {
-  background: var(--card);
-  border: 1px solid var(--accent);
-  border-radius: 14px;
-  max-width: 560px;
-  width: 100%;
-  padding: 2rem;
-  position: relative;
-  animation: fadeIn 0.2s ease;
-}
-
-.modal-close {
-  position: absolute;
-  top: 0.75rem;
-  right: 1rem;
-  background: none;
-  border: none;
-  color: var(--muted);
-  font-size: 1.6rem;
-  cursor: pointer;
-}
-
-.modal-content h3 { font-size: 1.4rem; margin-bottom: 0.7rem; }
-.modal-content p { color: var(--muted); font-size: 1rem; line-height: 1.75; }
-
-.footer {
-  text-align: center;
-  padding: 1.4rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.88rem;
-}
+.footer { text-align: center; padding: 1.4rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }

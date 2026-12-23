@@ -148,14 +148,19 @@ function renderAll() {
 
 function renderTimeline() {
   const list = document.getElementById("timeline-list");
+  list.className = "timeline-stream";
   list.innerHTML = "";
   const items = currentEra === "all" ? window.timelineData : window.timelineData.filter(x => x.era === currentEra);
   items.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "card clickable";
-    card.innerHTML = `<span class="year-badge">📜 ${item.year}</span><h3>${item[currentLang].title}</h3><p>${item[currentLang].desc}</p>`;
-    card.addEventListener("click", () => openModal(item.year, item[currentLang].title, item[currentLang].full));
-    list.appendChild(card);
+    const art = document.createElement("article");
+    art.className = "story-item";
+    art.innerHTML = `
+      <span class="year-badge">📜 ${item.year}</span>
+      <h3>${item[currentLang].title}</h3>
+      <p>${item[currentLang].desc}</p>
+      <div class="story-meta">${item[currentLang].key}</div>
+    `;
+    list.appendChild(art);
   });
 }
 
@@ -301,3 +306,4 @@ window.addEventListener("scroll", () => {
 });
 
 renderAll();
+
