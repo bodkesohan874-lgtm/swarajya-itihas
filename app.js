@@ -1,30 +1,49 @@
 ﻿let currentLang = "en";
+let currentView = "home";
 let currentEra = "all";
 let currentFortType = "all";
 let currentSearch = "";
 let currentQuizChap = "all";
 let quizIndex = 0;
 let score = 0;
+let spotIndex = 0;
+
+const spotlightFacts = [
+  {
+    en: { title: "Zero Hereditary Positions in Ashtapradhan", body: "Chhatrapati Shivaji Maharaj strictly awarded Ashtapradhan minister posts based on merit, not inheritance. Except for the Nyayadhish and Panditrao, all six ministers were required to lead armies on the battlefield." },
+    mr: { title: "अष्टप्रधान मंडळात अनुवंशिकता नव्हती", body: "छत्रपती शिवाजी महाराजांनी अष्टप्रधान मंडळातील पदे केवळ कर्तृत्वावर दिली, अनुवंशिकतेने नाही. तसेच न्यायाधीश व पंडितराव वगळता इतर ६ मंत्र्यांना युद्धात नेतृत्व करणे बंधनकारक होते." }
+  },
+  {
+    en: { title: "The 3-Officer Fort Safeguard", body: "No single officer controlled a Maratha fort alone. Defense (Killedar/Havaldar), accounts (Sabnis), and grain/ammunition (Karkhanis) were shared to prevent betrayal and ensure integrity." },
+    mr: { title: "किल्ल्यांवरील ३ अधिकाऱ्यांची संयुक्त व्यवस्था", body: "एकाच अधिकाऱ्यावर संपूर्ण सत्ता न देता किल्लेदार (संरक्षण), सबनीस (जमाखर्च) आणि कारखानीस (धान्य व दारूगोळा) या तिघांकडे संयुक्त जबाबदारी दिली जात असे." }
+  },
+  {
+    en: { title: "Maloji Raje's Public Welfare Legacy", body: "Long before Swarajya, Shivaji Maharaj's grandfather Maloji Raje Bhosale spent wealth found at Verul on public works such as the Grishneshwar temple and the Shingnapur tank." },
+    mr: { title: "मालोजीराजे भोसले यांचा लोकोपयोगी वारसा", body: "स्वराज्य स्थापनेपूर्वीच शिवरायांचे आजोबा मालोजीराजे भोसले यांनी वेरूळला सापडलेले धन घृष्णेश्वर मंदिर व शिखर शिंगणापूरच्या तलावासारख्या लोकहिताच्या कामांसाठी खर्च केले." }
+  }
+];
 
 const uiText = {
   en: {
     siteTitle: "Swarajya",
-    navTimeline: "Timeline",
-    navForts: "Forts",
-    navHeroes: "Heroes",
-    navAdmin: "Administration",
-    navQuiz: "Quiz",
+    navHome: "Home", navTimeline: "Timeline", navForts: "Forts",
+    navHeroes: "Heroes", navAdmin: "Admin & Warfare", navQuiz: "Quiz",
     langBtn: "मराठी",
+    heroTag: "Late 1500s – 1818",
     heroHeading: "Swarajya — Maratha Samrajya",
-    heroSub: "Late 1500s – 1818 | From Bhosale Foundations to the Peak of the Maratha Empire",
-    heroCta: "Explore 5 Eras",
+    heroSub: "From the Bhosale foundations in Verul to the peak of the Maratha Empire. Explore curated stories, forts, administration, and interactive quizzes.",
+    heroCta: "Explore 5 Eras", heroCta2: "Take History Quiz",
+    stat1Num: "5 Eras", stat1Lbl: "Pre-1630 to 1818",
+    stat2Num: "14+ Forts", stat2Lbl: "Hill, Sea & Land",
+    stat3Num: "10+ Heroes", stat3Lbl: "Mavale, Sardars & Queens",
+    stat4Num: "8 Ministers", stat4Lbl: "Ashtapradhan Mandal",
+    spotBadge: "Did You Know?",
     timelineHeading: "5-Era Interactive Timeline",
-    timelineHint: "Filter by era and click any card for full details.",
+    timelineHint: "Filter by era and click any card to open the full reading view.",
     eraAll: "All Eras", era1: "Era 1: Pre-1630", era2: "Era 2: Shivaji Maharaj", era3: "Era 3: 1680–1707", era4: "Era 4: 1707–1761", era5: "Era 5: 1761–1818",
     fortsHeading: "Forts Directory (Kille)",
     fortAll: "All", fortHill: "Hill Forts", fortSea: "Sea Forts", fortLand: "Land Forts",
-    searchPlaceholder: "Search forts...",
-    noForts: "No forts matched your search.",
+    searchPlaceholder: "Search forts...", noForts: "No forts matched your search.",
     heroesHeading: "Mavale, Sardars & Queens",
     heroesHint: "Pillars of Hindavi Swarajya and the Maratha Confederacy.",
     adminHeading: "Rajmudra, Ashtapradhan & Warfare",
@@ -37,22 +56,24 @@ const uiText = {
   },
   mr: {
     siteTitle: "स्वराज्य",
-    navTimeline: "कालखंड",
-    navForts: "किल्ले",
-    navHeroes: "वीर व सरदार",
-    navAdmin: "प्रशासन व युद्धनीती",
-    navQuiz: "प्रश्नमंजुषा",
+    navHome: "मुख्यपृष्ठ", navTimeline: "कालखंड", navForts: "किल्ले",
+    navHeroes: "वीर व सरदार", navAdmin: "प्रशासन व युद्धनीती", navQuiz: "प्रश्नमंजुषा",
     langBtn: "English",
+    heroTag: "१५०० चे उत्तरार्ध – १८१८",
     heroHeading: "स्वराज्य — मराठा साम्राज्य",
-    heroSub: "१५०० चे उत्तरार्ध – १८१८ | भोसले घराण्याच्या पायाभरणीपासून मराठा साम्राज्याच्या विस्तारापर्यंत",
-    heroCta: "५ कालखंड पहा",
+    heroSub: "वेरूळ येथील भोसले घराण्याच्या पायाभरणीपासून मराठा साम्राज्याच्या विस्तारापर्यंत. सविस्तर कथा, किल्ले, प्रशासन आणि प्रश्नमंजुषा एकाच ठिकाणी.",
+    heroCta: "५ कालखंड पहा", heroCta2: "प्रश्नमंजुषा खेळा",
+    stat1Num: "५ कालखंड", stat1Lbl: "१६३० पूर्वी ते १८१८",
+    stat2Num: "१४+ किल्ले", stat2Lbl: "डोंगरी, जलदुर्ग व भुईकोट",
+    stat3Num: "१०+ वीर", stat3Lbl: "मावळे, सरदार व राण्या",
+    stat4Num: "८ मंत्री", stat4Lbl: "अष्टप्रधान मंडळ",
+    spotBadge: "माहीत आहे का?",
     timelineHeading: "५-टप्प्यांचा कालखंड",
-    timelineHint: "कालखंड निवडा आणि सविस्तर माहितीसाठी कार्डवर क्लिक करा.",
+    timelineHint: "कालखंड निवडा आणि सविस्तर माहिती वाचण्यासाठी कार्डवर क्लिक करा.",
     eraAll: "सर्व", era1: "टप्पा १: १६३० पूर्वी", era2: "टप्पा २: शिवराय", era3: "टप्पा ३: १६८०–१७०७", era4: "टप्पा ४: १७०७–१७६१", era5: "टप्पा ५: १७६१–१८१८",
     fortsHeading: "प्रमुख किल्ले",
     fortAll: "सर्व", fortHill: "डोंगरी", fortSea: "जलदुर्ग", fortLand: "भुईकोट",
-    searchPlaceholder: "किल्ला शोधा...",
-    noForts: "शोधलेला किल्ला सापडला नाही.",
+    searchPlaceholder: "किल्ला शोधा...", noForts: "शोधलेला किल्ला सापडला नाही.",
     heroesHeading: "मावळे, सरदार व राण्या",
     heroesHint: "हिंदवी स्वराज्याचे आणि मराठा साम्राज्याचे आधारस्तंभ.",
     adminHeading: "राजमुद्रा, अष्टप्रधान व युद्धनीती",
@@ -64,6 +85,14 @@ const uiText = {
     footer: "सोहन बोडके निर्मित | स्वराज्य — मराठा इतिहास वेब अ‍ॅप"
   }
 };
+
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(`view-${view}`).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 function openModal(badge, title, body) {
   document.getElementById("modal-badge").textContent = badge;
@@ -80,13 +109,23 @@ function closeModal() {
   m.setAttribute("aria-hidden", "true");
 }
 
+function renderSpotlight() {
+  const fact = spotlightFacts[spotIndex][currentLang];
+  document.getElementById("spot-badge").textContent = uiText[currentLang].spotBadge;
+  document.getElementById("spot-title").textContent = fact.title;
+  document.getElementById("spot-body").textContent = fact.body;
+}
+
 function renderAll() {
   const t = uiText[currentLang];
   const map = {
-    "site-title": t.siteTitle, "nav-timeline": t.navTimeline, "nav-forts": t.navForts,
-    "nav-heroes": t.navHeroes, "nav-admin": t.navAdmin, "nav-quiz": t.navQuiz,
-    "lang-toggle": t.langBtn, "hero-heading": t.heroHeading, "hero-sub": t.heroSub,
-    "hero-cta": t.heroCta, "timeline-heading": t.timelineHeading, "timeline-hint": t.timelineHint,
+    "site-title": t.siteTitle, "nav-home": t.navHome, "nav-timeline": t.navTimeline,
+    "nav-forts": t.navForts, "nav-heroes": t.navHeroes, "nav-admin": t.navAdmin, "nav-quiz": t.navQuiz,
+    "lang-toggle": t.langBtn, "hero-tag": t.heroTag, "hero-heading": t.heroHeading, "hero-sub": t.heroSub,
+    "hero-cta": t.heroCta, "hero-cta2": t.heroCta2,
+    "stat-1-num": t.stat1Num, "stat-1-lbl": t.stat1Lbl, "stat-2-num": t.stat2Num, "stat-2-lbl": t.stat2Lbl,
+    "stat-3-num": t.stat3Num, "stat-3-lbl": t.stat3Lbl, "stat-4-num": t.stat4Num, "stat-4-lbl": t.stat4Lbl,
+    "timeline-heading": t.timelineHeading, "timeline-hint": t.timelineHint,
     "era-all": t.eraAll, "era-1": t.era1, "era-2": t.era2, "era-3": t.era3, "era-4": t.era4, "era-5": t.era5,
     "forts-heading": t.fortsHeading, "fort-all": t.fortAll, "fort-hill": t.fortHill, "fort-sea": t.fortSea, "fort-land": t.fortLand,
     "heroes-heading": t.heroesHeading, "heroes-hint": t.heroesHint,
@@ -99,7 +138,7 @@ function renderAll() {
     if (el) el.textContent = txt;
   });
   document.getElementById("fort-search").placeholder = t.searchPlaceholder;
-
+  renderSpotlight();
   renderTimeline();
   renderForts();
   renderHeroes();
@@ -114,7 +153,7 @@ function renderTimeline() {
   items.forEach(item => {
     const card = document.createElement("div");
     card.className = "card clickable";
-    card.innerHTML = `<span class="year-badge">${item.year}</span><h3>${item[currentLang].title}</h3><p>${item[currentLang].desc}</p>`;
+    card.innerHTML = `<span class="year-badge">📜 ${item.year}</span><h3>${item[currentLang].title}</h3><p>${item[currentLang].desc}</p>`;
     card.addEventListener("click", () => openModal(item.year, item[currentLang].title, item[currentLang].full));
     list.appendChild(card);
   });
@@ -124,7 +163,11 @@ function renderForts() {
   const list = document.getElementById("forts-list");
   list.innerHTML = "";
   const q = currentSearch.trim().toLowerCase();
-  const typeLabel = { hill: currentLang === "en" ? "Hill Fort" : "डोंगरी किल्ला", sea: currentLang === "en" ? "Sea Fort" : "जलदुर्ग", land: currentLang === "en" ? "Land Fort" : "भुईकोट" };
+  const typeLabel = {
+    hill: currentLang === "en" ? "🏔️ Hill Fort" : "🏔️ डोंगरी किल्ला",
+    sea: currentLang === "en" ? "🌊 Sea Fort" : "🌊 जलदुर्ग",
+    land: currentLang === "en" ? "🏰 Land Fort" : "🏰 भुईकोट"
+  };
   const items = window.fortsData.filter(f =>
     (currentFortType === "all" || f.type === currentFortType) &&
     (f.en.name.toLowerCase().includes(q) || f.mr.name.toLowerCase().includes(q) || f[currentLang].info.toLowerCase().includes(q))
@@ -144,7 +187,7 @@ function renderForts() {
 
 function renderHeroes() {
   document.getElementById("heroes-list").innerHTML = window.heroesData
-    .map(h => `<div class="card"><span class="year-badge">${h[currentLang].badge}</span><h3>${h[currentLang].name}</h3><p>${h[currentLang].desc}</p></div>`)
+    .map(h => `<div class="card"><span class="year-badge">⚔️ ${h[currentLang].badge}</span><h3>${h[currentLang].name}</h3><p>${h[currentLang].desc}</p></div>`)
     .join("");
 }
 
@@ -187,7 +230,15 @@ function selectAns(btn, chosen, correct) {
 function nextQ() { quizIndex++; renderQuiz(); }
 function restartQuiz() { quizIndex = 0; score = 0; renderQuiz(); }
 
-// Events
+// Navigation events
+document.querySelectorAll("[data-view]").forEach(el => {
+  el.addEventListener("click", () => switchView(el.dataset.view));
+});
+document.querySelectorAll("[data-jump]").forEach(el => {
+  el.addEventListener("click", () => switchView(el.dataset.jump));
+});
+
+// Toggles & Filters
 document.getElementById("lang-toggle").addEventListener("click", () => {
   currentLang = currentLang === "en" ? "mr" : "en";
   renderAll();
@@ -198,6 +249,11 @@ document.getElementById("theme-toggle").addEventListener("click", (e) => {
   const next = html.getAttribute("data-theme") === "dark" ? "parchment" : "dark";
   html.setAttribute("data-theme", next);
   e.target.textContent = next === "dark" ? "📜" : "🌙";
+});
+
+document.getElementById("spot-next").addEventListener("click", () => {
+  spotIndex = (spotIndex + 1) % spotlightFacts.length;
+  renderSpotlight();
 });
 
 document.querySelectorAll("#era-filters .filter-btn").forEach(btn => {
@@ -235,6 +291,13 @@ document.querySelectorAll("#quiz-chapter-bar .filter-btn").forEach(btn => {
 document.getElementById("modal-close").addEventListener("click", closeModal);
 document.getElementById("detail-modal").addEventListener("click", (e) => {
   if (e.target.id === "detail-modal") closeModal();
+});
+
+window.addEventListener("scroll", () => {
+  const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+  document.getElementById("progress-bar").style.width = pct + "%";
 });
 
 renderAll();
