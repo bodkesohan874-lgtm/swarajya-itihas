@@ -486,3 +486,56 @@ if ("serviceWorker" in navigator) {
 }
 
 renderAll();
+
+// ===== PHASE 6: PRINT/PDF BUTTON & COMPLETION BADGE =====
+function injectPrintBtn() {
+  const mid = document.querySelector(".pager-mid");
+  if (!mid || document.getElementById("print-btn")) return;
+  const pBtn = document.createElement("button");
+  pBtn.id = "print-btn";
+  pBtn.className = "pager-btn";
+  pBtn.onclick = () => window.print();
+  pBtn.textContent = currentLang === "en" ? "🖨️ PDF" : "🖨️ प्रिंट";
+  mid.appendChild(pBtn);
+}
+
+function updateMilestoneBadge() {
+  const home = document.getElementById("view-home");
+  if (!home) return;
+  let badge = document.getElementById("milestone-badge");
+  const total = window.chaptersData.length;
+  if (readSet.size >= total) {
+    if (!badge) {
+      badge = document.createElement("div");
+      badge.id = "milestone-badge";
+      badge.className = "scroll-book mini-scroll";
+      badge.style.textAlign = "center";
+      badge.style.borderColor = "#2ecc71";
+      home.prepend(badge);
+    }
+    const isEn = currentLang === "en";
+    badge.innerHTML = `
+      <div class="chap-tag" style="color:#1e5c35;">${isEn ? "🏆 Achievement Unlocked" : "🏆 यश प्राप्त"}</div>
+      <h2 style="border:none;margin:0.2rem 0;">${isEn ? "Swarajya Granth Completed!" : "स्वराज्य ग्रंथ पूर्ण झाला!"}</h2>
+      <p style="text-align:center;margin:0;">${isEn ? `You have read all ${total} chapters of Hindavi Swaraj.` : `तुम्ही हिंदवी स्वराज्याचे सर्व ${total} धडे वाचून पूर्ण केले आहेत.`}</p>
+    `;
+  } else if (badge) {
+    badge.remove();
+  }
+}
+
+const _origRenderChapterP6 = renderChapter;
+renderChapter = function () {
+  _origRenderChapterP6();
+  injectPrintBtn();
+  const pBtn = document.getElementById("print-btn");
+  if (pBtn) pBtn.textContent = currentLang === "en" ? "🖨️ PDF" : "🖨️ प्रिंट";
+};
+
+const _origRenderAllP6 = renderAll;
+renderAll = function () {
+  _origRenderAllP6();
+  updateMilestoneBadge();
+};
+
+renderAll();

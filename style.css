@@ -180,3 +180,19 @@ body {
   .scroll-book p { text-align: left; }
 }
 
+
+/* ===== PHASE 6: CLEAN PRINT / PDF STYLING ===== */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .topbar, .pills-bar, .progress-wrap, .book-pager, .quiz-box, .corner, .dash-grid, #bookmarks-panel, #daily-quote-box {
+    display: none !important;
+  }
+  .stage { max-width: 100%; margin: 0; padding: 0; }
+  .scroll-book {
+    border: 2px solid #8b2500 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    padding: 1.5rem !important;
+  }
+  .scroll-book h1, .scroll-book h2, .chap-tag { color: #000 !important; }
+}
