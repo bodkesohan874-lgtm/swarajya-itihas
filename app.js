@@ -1,59 +1,100 @@
 ﻿let currentLang = "en";
+let currentView = "home";
 let currentIdx = 0;
+let fortFilter = "all";
+let fortQuery = "";
+let fontScale = parseFloat(localStorage.getItem("swarajya_scale") || "1");
 let readSet = new Set(JSON.parse(localStorage.getItem("swarajya_read") || "[]"));
+let bmSet = new Set(JSON.parse(localStorage.getItem("swarajya_bm") || "[]"));
 
-function saveRead() {
+document.documentElement.style.setProperty("--read-scale", fontScale);
+
+function saveState() {
   localStorage.setItem("swarajya_read", JSON.stringify([...readSet]));
+  localStorage.setItem("swarajya_bm", JSON.stringify([...bmSet]));
+  localStorage.setItem("swarajya_scale", String(fontScale));
+}
+
+function switchPortal(view) {
+  currentView = view;
+  document.querySelectorAll(".portal-view").forEach(v => v.classList.remove("active"));
+  document.getElementById(`view-${view}`).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
+  document.getElementById("chapter-pills").classList.toggle("hidden", view !== "granth");
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderAll() {
+  const isEn = currentLang === "en";
+  document.getElementById("site-title").textContent = isEn ? "⚔️ Swarajya Granth" : "⚔️ स्वराज्य ग्रंथ";
+  document.getElementById("lang-toggle").textContent = isEn ? "मराठी" : "English";
+  document.getElementById("nav-home").textContent = isEn ? "Home" : "मुख्यपृष्ठ";
+  document.getElementById("nav-granth").textContent = isEn ? "Granth" : "ग्रंथ";
+  document.getElementById("nav-kille").textContent = isEn ? "Kille" : "किल्ले";
+  document.getElementById("nav-veer").textContent = isEn ? "Veer" : "वीर व सरदार";
+  document.getElementById("nav-glossary").textContent = isEn ? "Glossary" : "शब्दकोश";
+
+  // Home dashboard
+  document.getElementById("stat-read").textContent = `${readSet.size} / ${window.chaptersData.length}`;
+  document.getElementById("stat-read-lbl").textContent = isEn ? "Chapters Read" : "वाचलेले धडे";
+  document.getElementById("stat-forts-lbl").textContent = isEn ? "Forts Catalogued" : "प्रमुख किल्ले";
+  document.getElementById("stat-veer-lbl").textContent = isEn ? "Heroes & Sardars" : "वीर व सरदार";
+  document.getElementById("stat-gloss-lbl").textContent = isEn ? "Historic Terms" : "ऐतिहासिक संज्ञा";
+
+  const bmPanel = document.getElementById("bookmarks-panel");
+  const bmList = document.getElementById("bookmarks-list");
+  if (bmSet.size > 0) {
+    bmPanel.classList.remove("hidden");
+    document.getElementById("bm-heading").textContent = isEn ? "★ Your Bookmarked Chapters" : "★ तुमचे बुकमार्क केलेले धडे";
+    bmList.innerHTML = [...bmSet].map(id => {
+      const idx = window.chaptersData.findIndex(c => c.id === id);
+      if (idx < 0) return "";
+      const ch = window.chaptersData[idx];
+      return `<button class="f-btn active" onclick="openChapter(${idx})">${ch.num}. ${ch[currentLang].title}</button>`;
+    }).join("");
+  } else {
+    bmPanel.classList.add("hidden");
+  }
+
+  renderPills();
+  renderProgress();
+  renderChapter();
+  renderKille();
+  renderVeer();
+  renderGlossary();
 }
 
 function renderPills() {
   const bar = document.getElementById("chapter-pills");
-  document.getElementById("site-title").textContent = currentLang === "en" ? "⚔️ Swarajya Granth" : "⚔️ स्वराज्य ग्रंथ";
-  document.getElementById("lang-toggle").textContent = currentLang === "en" ? "मराठी" : "English";
-
   bar.innerHTML = window.chaptersData.map((ch, i) => {
-    const isDone = readSet.has(ch.id);
-    const isActive = i === currentIdx;
-    const cls = ["pill", isDone ? "done" : "", isActive ? "active" : ""].join(" ").trim();
-    const prefix = isDone ? "✓ " : "";
-    const shortTitle = currentLang === "en" ? `Ch ${ch.num}` : `धडा ${ch.num}`;
-    return `<button class="${cls}" onclick="goTo(${i})" title="${ch[currentLang].title}">${prefix}${shortTitle}</button>`;
+    const cls = ["pill", readSet.has(ch.id) ? "done" : "", i === currentIdx ? "active" : ""].join(" ").trim();
+    const label = currentLang === "en" ? `Ch ${ch.num}` : `धडा ${ch.num}`;
+    return `<button class="${cls}" onclick="openChapter(${i})" title="${ch[currentLang].title}">${readSet.has(ch.id) ? "✓ " : ""}${label}</button>`;
   }).join("");
-
-  const activePill = bar.querySelector(".pill.active");
-  if (activePill) activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 }
 
 function renderProgress() {
   const total = window.chaptersData.length;
   const pct = Math.round((readSet.size / total) * 100);
-  const label = currentLang === "en"
-    ? `Chapter ${currentIdx + 1} of ${total}`
-    : `धडा ${currentIdx + 1} / ${total}`;
-  const pctLabel = currentLang === "en" ? `${pct}% Complete` : `${pct}% पूर्ण`;
-  document.getElementById("progress-label").textContent = label;
-  document.getElementById("progress-pct").textContent = pctLabel;
+  document.getElementById("progress-label").textContent = currentLang === "en" ? `Chapter ${currentIdx + 1} of ${total}` : `धडा ${currentIdx + 1} / ${total}`;
+  document.getElementById("progress-pct").textContent = currentLang === "en" ? `${pct}% Complete` : `${pct}% पूर्ण`;
   document.getElementById("progress-fill").style.width = `${Math.max(pct, 4)}%`;
 }
 
 function renderChapter() {
   const ch = window.chaptersData[currentIdx];
   const d = ch[currentLang];
-  const area = document.getElementById("chapter-content");
-
   let quizHtml = "";
   if (ch.quiz && ch.quiz.length) {
-    const qTitle = currentLang === "en" ? "Quick Check" : "त्वरित सराव प्रश्न";
-    quizHtml = `<div class="quiz-box"><h3>${qTitle}</h3>` + ch.quiz.map((qObj, qi) => {
+    const qt = currentLang === "en" ? "Quick Check" : "त्वरित सराव प्रश्न";
+    quizHtml = `<div class="quiz-box"><h3>${qt}</h3>` + ch.quiz.map((qObj, qi) => {
       const q = qObj[currentLang];
-      return `
-        <p style="margin-top:0.5rem"><strong>${qi + 1}. ${q.q}</strong></p>
-        ${q.opts.map((o, oi) => `<button class="quiz-option" onclick="pickAns(this, ${oi}, ${q.ans})">${o}</button>`).join("")}
-      `;
+      return `<p style="margin-top:0.5rem"><strong>${qi + 1}. ${q.q}</strong></p>` +
+        q.opts.map((o, oi) => `<button class="quiz-option" onclick="pickAns(this, ${oi}, ${q.ans})">${o}</button>`).join("");
     }).join("") + `</div>`;
   }
-
-  area.innerHTML = `
+  document.getElementById("chapter-content").innerHTML = `
     <div class="chap-tag">${d.eyebrow}</div>
     <h1>${d.title}</h1>
     <div class="divider">❖ ⚔ ❖</div>
@@ -61,65 +102,144 @@ function renderChapter() {
     ${d.html}
     ${quizHtml}
   `;
-
   document.getElementById("prev-chap").disabled = currentIdx === 0;
   document.getElementById("next-chap").disabled = currentIdx === window.chaptersData.length - 1;
-  document.getElementById("prev-chap").textContent = currentLang === "en" ? "← Previous Page" : "← मागील पान";
-  document.getElementById("next-chap").textContent = currentLang === "en" ? "Next Page →" : "पुढील पान →";
-
+  document.getElementById("prev-chap").textContent = currentLang === "en" ? "← Previous" : "← मागील";
+  document.getElementById("next-chap").textContent = currentLang === "en" ? "Next →" : "पुढील →";
   const doneBtn = document.getElementById("mark-done");
-  const isDone = readSet.has(ch.id);
-  doneBtn.classList.toggle("marked", isDone);
-  doneBtn.textContent = isDone
+  doneBtn.classList.toggle("marked", readSet.has(ch.id));
+  doneBtn.textContent = readSet.has(ch.id)
     ? (currentLang === "en" ? "✓ Completed" : "✓ वाचून झाले")
     : (currentLang === "en" ? "Mark as Read" : "वाचले म्हणून खूण करा");
+  const bmBtn = document.getElementById("bm-toggle");
+  bmBtn.textContent = bmSet.has(ch.id)
+    ? (currentLang === "en" ? "★ Bookmarked" : "★ बुकमार्क")
+    : (currentLang === "en" ? "☆ Bookmark" : "☆ बुकमार्क करा");
+}
+
+function renderKille() {
+  if (!window.fortsData) return;
+  const q = fortQuery.trim().toLowerCase();
+  const list = window.fortsData.filter(f =>
+    (fortFilter === "all" || f.type === fortFilter) &&
+    (f.en.name.toLowerCase().includes(q) || f.mr.name.toLowerCase().includes(q) || f[currentLang].info.toLowerCase().includes(q))
+  );
+  document.getElementById("kille-list").innerHTML = list.map(f =>
+    `<div class="archive-row"><h3>${f[currentLang].name}</h3><p>${f[currentLang].full || f[currentLang].info}</p></div>`
+  ).join("");
+}
+
+function renderVeer() {
+  if (!window.heroesData) return;
+  document.getElementById("veer-list").innerHTML = window.heroesData.map(h =>
+    `<div class="archive-row"><h3>${h[currentLang].name}</h3><p><strong>${h[currentLang].badge}:</strong> ${h[currentLang].desc}</p></div>`
+  ).join("");
+}
+
+function renderGlossary() {
+  if (!window.glossaryData) return;
+  document.getElementById("glossary-list").innerHTML = window.glossaryData.map(g =>
+    `<div class="archive-row"><h3>${g.term[currentLang]}</h3><p>${g.def[currentLang]}</p></div>`
+  ).join("");
+}
+
+function openChapter(idx) {
+  currentIdx = idx;
+  switchPortal("granth");
 }
 
 function pickAns(btn, chosen, correct) {
   const btns = btn.parentElement.querySelectorAll(".quiz-option");
   btns.forEach(b => (b.disabled = true));
-  if (chosen === correct) {
-    btn.classList.add("correct");
-  } else {
-    btn.classList.add("wrong");
-    btns[correct].classList.add("correct");
-  }
+  if (chosen === correct) btn.classList.add("correct");
+  else { btn.classList.add("wrong"); btns[correct].classList.add("correct"); }
 }
 
-function goTo(idx) {
-  currentIdx = idx;
-  renderPills();
-  renderProgress();
-  renderChapter();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+// Global Search
+function openSearch() {
+  document.getElementById("search-modal").classList.remove("hidden");
+  document.getElementById("global-search").focus();
+  runGlobalSearch("");
+}
+function closeSearch() {
+  document.getElementById("search-modal").classList.add("hidden");
+}
+function runGlobalSearch(q) {
+  q = q.trim().toLowerCase();
+  const res = [];
+  window.chaptersData.forEach((ch, idx) => {
+    const t = ch[currentLang].title;
+    if (!q || t.toLowerCase().includes(q) || ch[currentLang].lead.toLowerCase().includes(q)) {
+      res.push({ type: "Chapter", title: `${ch.num}. ${t}`, action: () => { closeSearch(); openChapter(idx); } });
+    }
+  });
+  (window.fortsData || []).forEach(f => {
+    if (q && (f.en.name.toLowerCase().includes(q) || f.mr.name.toLowerCase().includes(q))) {
+      res.push({ type: "Fort", title: f[currentLang].name, action: () => { closeSearch(); switchPortal("kille"); } });
+    }
+  });
+  (window.glossaryData || []).forEach(g => {
+    if (q && (g.term.en.toLowerCase().includes(q) || g.term.mr.toLowerCase().includes(q))) {
+      res.push({ type: "Glossary", title: g.term[currentLang], action: () => { closeSearch(); switchPortal("glossary"); } });
+    }
+  });
+  const box = document.getElementById("search-results");
+  box.innerHTML = "";
+  res.slice(0, 12).forEach(item => {
+    const div = document.createElement("div");
+    div.className = "s-item";
+    div.innerHTML = `<small>${item.type}</small><div>${item.title}</div>`;
+    div.addEventListener("click", item.action);
+    box.appendChild(div);
+  });
 }
 
-document.getElementById("prev-chap").addEventListener("click", () => { if (currentIdx > 0) goTo(currentIdx - 1); });
-document.getElementById("next-chap").addEventListener("click", () => { if (currentIdx < window.chaptersData.length - 1) goTo(currentIdx + 1); });
-document.getElementById("site-title").addEventListener("click", () => goTo(0));
-
+// Events
+document.querySelectorAll("[data-nav]").forEach(el => el.addEventListener("click", () => switchPortal(el.dataset.nav)));
+document.getElementById("prev-chap").addEventListener("click", () => { if (currentIdx > 0) openChapter(currentIdx - 1); });
+document.getElementById("next-chap").addEventListener("click", () => { if (currentIdx < window.chaptersData.length - 1) openChapter(currentIdx + 1); });
 document.getElementById("mark-done").addEventListener("click", () => {
   const id = window.chaptersData[currentIdx].id;
-  if (readSet.has(id)) readSet.delete(id);
-  else readSet.add(id);
-  saveRead();
-  renderPills();
-  renderProgress();
-  renderChapter();
+  if (readSet.has(id)) readSet.delete(id); else readSet.add(id);
+  saveState(); renderAll();
 });
-
+document.getElementById("bm-toggle").addEventListener("click", () => {
+  const id = window.chaptersData[currentIdx].id;
+  if (bmSet.has(id)) bmSet.delete(id); else bmSet.add(id);
+  saveState(); renderAll();
+});
 document.getElementById("lang-toggle").addEventListener("click", () => {
   currentLang = currentLang === "en" ? "mr" : "en";
-  renderPills();
-  renderProgress();
-  renderChapter();
+  renderAll();
 });
-
 document.getElementById("theme-toggle").addEventListener("click", (e) => {
   const html = document.documentElement;
   const next = html.getAttribute("data-theme") === "parchment" ? "dark" : "parchment";
   html.setAttribute("data-theme", next);
   e.target.textContent = next === "parchment" ? "🌙" : "📜";
 });
+document.getElementById("font-inc").addEventListener("click", () => {
+  fontScale = Math.min(1.25, +(fontScale + 0.08).toFixed(2));
+  document.documentElement.style.setProperty("--read-scale", fontScale); saveState();
+});
+document.getElementById("font-dec").addEventListener("click", () => {
+  fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
+  document.documentElement.style.setProperty("--read-scale", fontScale); saveState();
+});
+document.getElementById("search-open").addEventListener("click", openSearch);
+document.getElementById("search-close").addEventListener("click", closeSearch);
+document.getElementById("global-search").addEventListener("input", e => runGlobalSearch(e.target.value));
+document.getElementById("search-modal").addEventListener("click", e => { if (e.target.id === "search-modal") closeSearch(); });
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+  if (e.key === "Escape") closeSearch();
+});
+document.querySelectorAll("#fort-filters .f-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#fort-filters .f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); fortFilter = btn.dataset.ftype; renderKille();
+  });
+});
+document.getElementById("fort-search-input").addEventListener("input", e => { fortQuery = e.target.value; renderKille(); });
 
-goTo(0);
+renderAll();

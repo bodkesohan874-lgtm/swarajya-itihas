@@ -3,51 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Swarajya Granth — Interactive Maratha History</title>
+  <title>Swarajya Granth — Maratha History Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand" id="site-title">⚔️ Swarajya Granth</div>
+    <div class="brand" data-nav="home" id="site-title">⚔️ Swarajya Granth</div>
+    <nav class="main-nav" id="main-nav">
+      <button class="nav-btn active" data-nav="home" id="nav-home">Home</button>
+      <button class="nav-btn" data-nav="granth" id="nav-granth">Granth</button>
+      <button class="nav-btn" data-nav="kille" id="nav-kille">Kille</button>
+      <button class="nav-btn" data-nav="veer" id="nav-veer">Veer</button>
+      <button class="nav-btn" data-nav="glossary" id="nav-glossary">Glossary</button>
+    </nav>
     <div class="topbar-actions">
-      <button id="theme-toggle" class="icon-btn" title="Toggle Royal Dark / Parchment">🌙</button>
+      <button id="search-open" class="icon-btn" title="Search (Ctrl+K)">🔍</button>
+      <button id="font-dec" class="icon-btn font-btn" title="Smaller text">A-</button>
+      <button id="font-inc" class="icon-btn font-btn" title="Larger text">A+</button>
+      <button id="theme-toggle" class="icon-btn" title="Switch Theme">🌙</button>
       <button id="lang-toggle" class="lang-btn">मराठी</button>
     </div>
   </header>
 
-  <nav class="pills-bar" id="chapter-pills" aria-label="Chapters"></nav>
+  <!-- Chapter Pills (Shown only in Granth view) -->
+  <nav class="pills-bar hidden" id="chapter-pills" aria-label="Chapters"></nav>
 
   <main class="stage">
-    <div class="progress-wrap">
-      <div class="progress-meta">
-        <span id="progress-label">Chapter 1 of 19</span>
-        <span id="progress-pct">5% Read</span>
+    <!-- HOME DASHBOARD -->
+    <section id="view-home" class="portal-view active">
+      <div class="scroll-book hero-scroll">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="chap-tag" id="hero-tag">Digital Maratha History Portal</div>
+        <h1 id="hero-title">Swarajya Granth</h1>
+        <div class="divider">❖ ⚔ ❖</div>
+        <p class="chap-lead" id="hero-sub">Explore the complete journey of Hindavi Swaraj—19 bilingual chapters, forts directory, legendary warriors, historic glossary, and interactive quizzes.</p>
+        <div class="hero-actions">
+          <button class="pager-btn primary" onclick="switchPortal('granth')" id="hero-cta1">Open Granth →</button>
+          <button class="pager-btn" onclick="openSearch()" id="hero-cta2">🔍 Search Archive (Ctrl+K)</button>
+        </div>
       </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
+
+      <div class="dash-grid">
+        <div class="dash-card" onclick="switchPortal('granth')">
+          <span class="dash-icon">📖</span>
+          <h3 id="stat-read">0 / 19</h3>
+          <p id="stat-read-lbl">Chapters Read</p>
+        </div>
+        <div class="dash-card" onclick="switchPortal('kille')">
+          <span class="dash-icon">🏰</span>
+          <h3>14+</h3>
+          <p id="stat-forts-lbl">Forts Catalogued</p>
+        </div>
+        <div class="dash-card" onclick="switchPortal('veer')">
+          <span class="dash-icon">⚔️</span>
+          <h3>10+</h3>
+          <p id="stat-veer-lbl">Heroes & Sardars</p>
+        </div>
+        <div class="dash-card" onclick="switchPortal('glossary')">
+          <span class="dash-icon">📜</span>
+          <h3>10+</h3>
+          <p id="stat-gloss-lbl">Historic Terms</p>
+        </div>
       </div>
-    </div>
 
-    <article class="scroll-book" id="scroll-book">
-      <div class="corner tl"></div>
-      <div class="corner tr"></div>
-      <div class="corner bl"></div>
-      <div class="corner br"></div>
-
-      <div id="chapter-content"></div>
-
-      <div class="book-pager">
-        <button id="prev-chap" class="pager-btn">← Previous Page</button>
-        <button id="mark-done" class="pager-btn done-btn">✓ Mark Read</button>
-        <button id="next-chap" class="pager-btn primary">Next Page →</button>
+      <div id="bookmarks-panel" class="scroll-book mini-scroll hidden">
+        <h2 id="bm-heading">★ Your Bookmarked Chapters</h2>
+        <div id="bookmarks-list" class="bm-list"></div>
       </div>
-    </article>
+    </section>
+
+    <!-- GRANTH (CHAPTER-WISE SCROLL READER) -->
+    <section id="view-granth" class="portal-view">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">Chapter 1 of 19</span>
+          <span id="progress-pct">0% Complete</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <article class="scroll-book" id="scroll-book">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div id="chapter-content"></div>
+        <div class="book-pager">
+          <button id="prev-chap" class="pager-btn">← Previous</button>
+          <div class="pager-mid">
+            <button id="bm-toggle" class="pager-btn">☆ Bookmark</button>
+            <button id="mark-done" class="pager-btn done-btn">Mark as Read</button>
+          </div>
+          <button id="next-chap" class="pager-btn primary">Next →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- KILLE (FORTS DIRECTORY) -->
+    <section id="view-kille" class="portal-view">
+      <div class="scroll-book">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="chap-tag" id="kille-tag">Hill • Sea • Land</div>
+        <h1 id="kille-title">Forts Directory (Kille)</h1>
+        <div class="divider">❖ 🏰 ❖</div>
+        <div class="filter-row">
+          <div class="filter-pills" id="fort-filters">
+            <button class="f-btn active" data-ftype="all">All</button>
+            <button class="f-btn" data-ftype="hill">Hill Forts</button>
+            <button class="f-btn" data-ftype="sea">Sea Forts</button>
+            <button class="f-btn" data-ftype="land">Land Forts</button>
+          </div>
+          <input type="text" id="fort-search-input" class="inline-search" placeholder="Search forts..." />
+        </div>
+        <div id="kille-list" class="archive-list"></div>
+      </div>
+    </section>
+
+    <!-- VEER (HEROES & SARDARS) -->
+    <section id="view-veer" class="portal-view">
+      <div class="scroll-book">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="chap-tag" id="veer-tag">Mavale, Sardars & Queens</div>
+        <h1 id="veer-title">Veer & Sardar</h1>
+        <div class="divider">❖ ⚔ ❖</div>
+        <div id="veer-list" class="archive-list"></div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="view-glossary" class="portal-view">
+      <div class="scroll-book">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="chap-tag" id="gloss-tag">Swarajya Terminology</div>
+        <h1 id="gloss-title">Historic Glossary</h1>
+        <div class="divider">❖ 📜 ❖</div>
+        <div id="glossary-list" class="archive-list"></div>
+      </div>
+    </section>
   </main>
 
-  <script src="data/chapters.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <!-- Global Search Modal (Ctrl + K) -->
+  <div id="search-modal" class="search-modal hidden">
+    <div class="search-box">
+      <div class="search-head">
+        <input type="text" id="global-search" placeholder="Search chapters, forts, heroes, glossary..." autocomplete="off" />
+        <button id="search-close" class="icon-btn">×</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="data/chapters.js?v=8"></script>
+  <script src="data/forts.js?v=8"></script>
+  <script src="data/heroes.js?v=8"></script>
+  <script src="data/glossary.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
