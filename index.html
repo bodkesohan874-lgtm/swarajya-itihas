@@ -1,45 +1,53 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="parchment">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Swarajya — Chapter-wise Maratha History</title>
+  <title>Swarajya Granth — Interactive Maratha History</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
-  <div id="progress-bar" class="progress-bar"></div>
-
   <header class="topbar">
-    <div class="topbar-left">
-      <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Chapters">☰</button>
-      <div class="logo" id="site-title">Swarajya</div>
-    </div>
+    <div class="brand" id="site-title">⚔️ Swarajya Granth</div>
     <div class="topbar-actions">
-      <button id="theme-toggle" class="icon-btn" title="Switch Theme">📜</button>
+      <button id="theme-toggle" class="icon-btn" title="Toggle Royal Dark / Parchment">🌙</button>
       <button id="lang-toggle" class="lang-btn">मराठी</button>
     </div>
   </header>
 
-  <div class="archive-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-label" id="sidebar-heading">Chapters</div>
-      <nav id="chapter-nav" class="chapter-nav"></nav>
-    </aside>
+  <nav class="pills-bar" id="chapter-pills" aria-label="Chapters"></nav>
 
-    <main class="reader-pane" id="reader-pane">
-      <article id="chapter-content" class="chapter-article"></article>
-      <div class="chapter-pager">
-        <button id="prev-chap" class="pager-btn">← Previous</button>
-        <span id="pager-indicator" class="pager-indicator"></span>
-        <button id="next-chap" class="pager-btn primary">Next →</button>
+  <main class="stage">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-label">Chapter 1 of 19</span>
+        <span id="progress-pct">5% Read</span>
       </div>
-    </main>
-  </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
 
-  <script src="data/chapters.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+    <article class="scroll-book" id="scroll-book">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <div id="chapter-content"></div>
+
+      <div class="book-pager">
+        <button id="prev-chap" class="pager-btn">← Previous Page</button>
+        <button id="mark-done" class="pager-btn done-btn">✓ Mark Read</button>
+        <button id="next-chap" class="pager-btn primary">Next Page →</button>
+      </div>
+    </article>
+  </main>
+
+  <script src="data/chapters.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
