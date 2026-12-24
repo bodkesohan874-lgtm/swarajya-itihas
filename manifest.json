@@ -1,0 +1,16 @@
+﻿{
+  "name": "Swarajya Granth — Maratha History Portal",
+  "short_name": "Swarajya",
+  "description": "Bilingual (English & Marathi) interactive Maratha history encyclopedia with chapters, forts, heroes, timeline, glossary, and quizzes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#140c08",
+  "theme_color": "#8b2500",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%238b2500'/><text x='50%' y='58%' font-size='56' text-anchor='middle' fill='%23f4e6c7' font-family='serif'>स</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
