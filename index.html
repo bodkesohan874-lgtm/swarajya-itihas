@@ -3,156 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Swarajya — Maratha History Encyclopedia</title>
+  <title>Swarajya — Chapter-wise Maratha History</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Rozha+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <div id="progress-bar" class="progress-bar"></div>
 
-  <header class="navbar">
-    <div class="logo" id="site-title" data-view="home">Swarajya</div>
-    <nav class="nav-links" id="main-nav">
-      <button class="nav-btn active" data-view="home" id="nav-home">Home</button>
-      <button class="nav-btn" data-view="timeline" id="nav-timeline">Timeline</button>
-      <button class="nav-btn" data-view="forts" id="nav-forts">Forts</button>
-      <button class="nav-btn" data-view="heroes" id="nav-heroes">Heroes</button>
-      <button class="nav-btn" data-view="admin" id="nav-admin">Admin & Warfare</button>
-      <button class="nav-btn" data-view="quiz" id="nav-quiz">Quiz</button>
-    </nav>
-    <div class="nav-actions">
-      <button id="theme-toggle" class="icon-btn" title="Toggle Theme">📜</button>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Chapters">☰</button>
+      <div class="logo" id="site-title">Swarajya</div>
+    </div>
+    <div class="topbar-actions">
+      <button id="theme-toggle" class="icon-btn" title="Switch Theme">📜</button>
       <button id="lang-toggle" class="lang-btn">मराठी</button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- HOME VIEW -->
-    <section id="view-home" class="view active">
-      <div class="hero">
-        <span class="hero-tag" id="hero-tag">Late 1500s – 1818</span>
-        <h1 id="hero-heading">Swarajya — Maratha Samrajya</h1>
-        <p id="hero-sub">From the Bhosale foundations in Verul to the peak of the Maratha Empire. Explore curated stories, forts, administration, and interactive quizzes.</p>
-        <div class="hero-btns">
-          <button class="cta-btn" data-jump="timeline" id="hero-cta">Explore 5 Eras</button>
-          <button class="ghost-btn" data-jump="quiz" id="hero-cta2">Take History Quiz</button>
-        </div>
+  <div class="archive-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-label" id="sidebar-heading">Chapters</div>
+      <nav id="chapter-nav" class="chapter-nav"></nav>
+    </aside>
+
+    <main class="reader-pane" id="reader-pane">
+      <article id="chapter-content" class="chapter-article"></article>
+      <div class="chapter-pager">
+        <button id="prev-chap" class="pager-btn">← Previous</button>
+        <span id="pager-indicator" class="pager-indicator"></span>
+        <button id="next-chap" class="pager-btn primary">Next →</button>
       </div>
-
-      <div class="stats-grid">
-        <div class="stat-card" data-jump="timeline">
-          <span class="stat-icon">⏳</span>
-          <h3 id="stat-1-num">5 Eras</h3>
-          <p id="stat-1-lbl">Pre-1630 to 1818</p>
-        </div>
-        <div class="stat-card" data-jump="forts">
-          <span class="stat-icon">🏰</span>
-          <h3 id="stat-2-num">14+ Forts</h3>
-          <p id="stat-2-lbl">Hill, Sea & Land</p>
-        </div>
-        <div class="stat-card" data-jump="heroes">
-          <span class="stat-icon">⚔️</span>
-          <h3 id="stat-3-num">10+ Heroes</h3>
-          <p id="stat-3-lbl">Mavale, Sardars & Queens</p>
-        </div>
-        <div class="stat-card" data-jump="admin">
-          <span class="stat-icon">👑</span>
-          <h3 id="stat-4-num">8 Ministers</h3>
-          <p id="stat-4-lbl">Ashtapradhan Mandal</p>
-        </div>
-      </div>
-
-      <div class="spotlight-card">
-        <div class="spotlight-top">
-          <span class="year-badge" id="spot-badge">Did You Know?</span>
-          <button class="icon-btn" id="spot-next" title="Next Fact">↻</button>
-        </div>
-        <h3 id="spot-title"></h3>
-        <p id="spot-body"></p>
-      </div>
-    </section>
-
-    <!-- TIMELINE VIEW -->
-    <section id="view-timeline" class="view">
-      <h2 id="timeline-heading">5-Era Interactive Timeline</h2>
-      <p class="section-hint" id="timeline-hint">Filter by era and click any card to open the full reading view.</p>
-      <div class="filter-bar" id="era-filters">
-        <button class="filter-btn active" data-era="all" id="era-all">All Eras</button>
-        <button class="filter-btn" data-era="1" id="era-1">Era 1: Pre-1630</button>
-        <button class="filter-btn" data-era="2" id="era-2">Era 2: Shivaji Maharaj</button>
-        <button class="filter-btn" data-era="3" id="era-3">Era 3: 1680–1707</button>
-        <button class="filter-btn" data-era="4" id="era-4">Era 4: 1707–1761</button>
-        <button class="filter-btn" data-era="5" id="era-5">Era 5: 1761–1818</button>
-      </div>
-      <div id="timeline-list" class="cards-grid"></div>
-    </section>
-
-    <!-- FORTS VIEW -->
-    <section id="view-forts" class="view">
-      <h2 id="forts-heading">Forts Directory (Kille)</h2>
-      <div class="forts-controls">
-        <div class="filter-bar" id="fort-filters" style="margin-bottom:0">
-          <button class="filter-btn active" data-type="all" id="fort-all">All</button>
-          <button class="filter-btn" data-type="hill" id="fort-hill">Hill Forts</button>
-          <button class="filter-btn" data-type="sea" id="fort-sea">Sea Forts</button>
-          <button class="filter-btn" data-type="land" id="fort-land">Land Forts</button>
-        </div>
-        <input type="text" id="fort-search" class="search-input" placeholder="Search forts..." />
-      </div>
-      <div id="forts-list" class="cards-grid"></div>
-    </section>
-
-    <!-- HEROES VIEW -->
-    <section id="view-heroes" class="view">
-      <h2 id="heroes-heading">Mavale, Sardars & Queens</h2>
-      <p class="section-hint" id="heroes-hint">Pillars of Hindavi Swarajya and the Maratha Confederacy.</p>
-      <div id="heroes-list" class="cards-grid"></div>
-    </section>
-
-    <!-- ADMIN VIEW -->
-    <section id="view-admin" class="view">
-      <h2 id="admin-heading">Rajmudra, Ashtapradhan & Warfare</h2>
-      <div id="rajmudra-box" class="rajmudra-card"></div>
-      <h3 class="sub-heading" id="ashta-heading">Ashtapradhan Mandal</h3>
-      <div id="ashta-list" class="cards-grid"></div>
-      <h3 class="sub-heading" id="tactics-heading">Ganimi Kava, Navy & Administration</h3>
-      <div id="tactics-list" class="two-col-grid"></div>
-    </section>
-
-    <!-- QUIZ VIEW -->
-    <section id="view-quiz" class="view">
-      <h2 id="quiz-heading">Chapter-wise History Quiz</h2>
-      <div class="filter-bar" id="quiz-chapter-bar">
-        <button class="filter-btn active" data-chap="all" id="q-all">All</button>
-        <button class="filter-btn" data-chap="shivaji" id="q-shivaji">Shivaji Maharaj</button>
-        <button class="filter-btn" data-chap="admin" id="q-admin">Ashtapradhan & Navy</button>
-        <button class="filter-btn" data-chap="empire" id="q-empire">1680–1818</button>
-      </div>
-      <div id="quiz-box" class="quiz-card"></div>
-    </section>
-  </main>
-
-  <!-- Reading Modal -->
-  <div id="detail-modal" class="modal hidden" aria-hidden="true">
-    <div class="modal-content">
-      <button id="modal-close" class="modal-close">×</button>
-      <span id="modal-badge" class="year-badge"></span>
-      <h3 id="modal-title"></h3>
-      <p id="modal-body"></p>
-    </div>
+    </main>
   </div>
 
-  <footer class="footer">
-    <p id="footer-text">Built by Sohan Bodke | Swarajya — Bilingual Maratha History Web App</p>
-  </footer>
-
-  <script src="data/timeline.js?v=3"></script>
-  <script src="data/forts.js"></script>
-  <script src="data/heroes.js"></script>
-  <script src="data/admin.js"></script>
-  <script src="data/quiz.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="data/chapters.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
