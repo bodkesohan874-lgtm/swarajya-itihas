@@ -243,3 +243,85 @@ document.querySelectorAll("#fort-filters .f-btn").forEach(btn => {
 document.getElementById("fort-search-input").addEventListener("input", e => { fortQuery = e.target.value; renderKille(); });
 
 renderAll();
+
+// ===== PHASE 2: MAHA-KALAKHAND & ARENA QUIZ =====
+let kalaEra = "all";
+let arenaCat = "all";
+let arenaIdx = 0;
+let arenaScore = 0;
+let arenaBest = parseInt(localStorage.getItem("swarajya_best") || "0", 10);
+
+function renderKalakhand() {
+  const el = document.getElementById("kalakhand-list");
+  if (!el || !window.timelineData) return;
+  const items = kalaEra === "all" ? window.timelineData : window.timelineData.filter(x => x.era === kalaEra);
+  el.innerHTML = items.map(it => `
+    <div class="archive-row">
+      <h3>${it.year} — ${it[currentLang].title}</h3>
+      <p>${it[currentLang].desc}</p>
+    </div>
+  `).join("");
+}
+
+function getArenaPool() {
+  if (!window.arenaQuizData) return [];
+  return arenaCat === "all" ? window.arenaQuizData : window.arenaQuizData.filter(q => q.cat === arenaCat);
+}
+
+function renderArena() {
+  const box = document.getElementById("arena-box");
+  const bestEl = document.getElementById("arena-best");
+  if (!box || !window.arenaQuizData) return;
+  const isEn = currentLang === "en";
+  if (bestEl) bestEl.textContent = `${isEn ? "Best Score" : "सर्वोत्तम गुण"}: ${arenaBest}`;
+  const pool = getArenaPool();
+  if (arenaIdx >= pool.length) {
+    if (arenaScore > arenaBest) { arenaBest = arenaScore; localStorage.setItem("swarajya_best", String(arenaBest)); }
+    box.innerHTML = `<h3>${isEn ? "Final Score:" : "अंतिम गुण:"} ${arenaScore} / ${pool.length}</h3>
+      <button class="pager-btn primary" style="margin-top:0.8rem" onclick="restartArena()">${isEn ? "Play Again" : "पुन्हा खेळा"}</button>`;
+    return;
+  }
+  const q = pool[arenaIdx][currentLang];
+  box.innerHTML = `
+    <p><strong>${arenaIdx + 1}/${pool.length}. ${q.q}</strong></p>
+    ${q.opts.map((o, i) => `<button class="quiz-option" onclick="pickArena(this, ${i}, ${q.ans})">${o}</button>`).join("")}
+    <button id="arena-next" class="pager-btn primary" style="display:none;margin-top:0.9rem" onclick="nextArena()">${isEn ? "Next Question →" : "पुढील प्रश्न →"}</button>
+  `;
+}
+
+function pickArena(btn, chosen, correct) {
+  const btns = btn.parentElement.querySelectorAll(".quiz-option");
+  btns.forEach(b => (b.disabled = true));
+  if (chosen === correct) { btn.classList.add("correct"); arenaScore++; }
+  else { btn.classList.add("wrong"); btns[correct].classList.add("correct"); }
+  document.getElementById("arena-next").style.display = "inline-block";
+}
+function nextArena() { arenaIdx++; renderArena(); }
+function restartArena() { arenaIdx = 0; arenaScore = 0; renderArena(); }
+
+const _origRenderAll = renderAll;
+renderAll = function () {
+  _origRenderAll();
+  const isEn = currentLang === "en";
+  const nk = document.getElementById("nav-kalakhand");
+  const na = document.getElementById("nav-arena");
+  if (nk) nk.textContent = isEn ? "Timeline" : "कालखंड";
+  if (na) na.textContent = isEn ? "Arena" : "प्रश्नमंजुषा";
+  renderKalakhand();
+  renderArena();
+};
+
+document.querySelectorAll("#era-filter-bar .f-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#era-filter-bar .f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); kalaEra = btn.dataset.era; renderKalakhand();
+  });
+});
+document.querySelectorAll("#arena-cats .f-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#arena-cats .f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); arenaCat = btn.dataset.cat; restartArena();
+  });
+});
+
+renderAll();

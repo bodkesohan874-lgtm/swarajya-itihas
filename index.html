@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <header class="topbar">
@@ -17,6 +17,8 @@
       <button class="nav-btn" data-nav="granth" id="nav-granth">Granth</button>
       <button class="nav-btn" data-nav="kille" id="nav-kille">Kille</button>
       <button class="nav-btn" data-nav="veer" id="nav-veer">Veer</button>
+      <button class="nav-btn" data-nav="kalakhand" id="nav-kalakhand">Timeline</button>
+      <button class="nav-btn" data-nav="arena" id="nav-arena">Arena</button>
       <button class="nav-btn" data-nav="glossary" id="nav-glossary">Glossary</button>
     </nav>
     <div class="topbar-actions">
@@ -134,6 +136,47 @@
       </div>
     </section>
 
+        <!-- MAHA-KALAKHAND (FULL TIMELINE) -->
+    <section id="view-kalakhand" class="portal-view">
+      <div class="scroll-book">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="chap-tag" id="kala-tag">1590 – 1818</div>
+        <h1 id="kala-title">Maha-Kalakhand (Timeline)</h1>
+        <div class="divider">❖ ⏳ ❖</div>
+        <div class="filter-pills" id="era-filter-bar" style="justify-content:center;margin-bottom:1.4rem;">
+          <button class="f-btn active" data-era="all">All Eras</button>
+          <button class="f-btn" data-era="1">Pre-1630</button>
+          <button class="f-btn" data-era="2">Shivaji Maharaj</button>
+          <button class="f-btn" data-era="3">1680–1707</button>
+          <button class="f-btn" data-era="4">1707–1761</button>
+          <button class="f-btn" data-era="5">1761–1818</button>
+        </div>
+        <div id="kalakhand-list" class="archive-list"></div>
+      </div>
+    </section>
+
+    <!-- ARENA (QUIZ HUB) -->
+    <section id="view-arena" class="portal-view">
+      <div class="scroll-book">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="chap-tag" id="arena-tag">Interactive Quiz Hub</div>
+        <h1 id="arena-title">Swarajya Quiz Arena</h1>
+        <div class="divider">❖ 🎯 ❖</div>
+        <div class="filter-row" style="justify-content:center;">
+          <div class="filter-pills" id="arena-cats">
+            <button class="f-btn active" data-cat="all">All Topics</button>
+            <button class="f-btn" data-cat="shivaji">Shivaji Maharaj</button>
+            <button class="f-btn" data-cat="admin">Admin & Navy</button>
+            <button class="f-btn" data-cat="empire">1680–1818</button>
+          </div>
+          <span id="arena-best" class="fact-strip" style="margin:0;padding:0.4rem 0.9rem;">Best Score: 0</span>
+        </div>
+        <div id="arena-box" class="quiz-box"></div>
+      </div>
+    </section>
+
     <!-- GLOSSARY -->
     <section id="view-glossary" class="portal-view">
       <div class="scroll-book">
@@ -162,6 +205,9 @@
   <script src="data/forts.js?v=8"></script>
   <script src="data/heroes.js?v=8"></script>
   <script src="data/glossary.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="data/timeline.js?v=9"></script>
+  <script src="data/arena_quiz.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
+
