@@ -196,3 +196,34 @@ body {
   }
   .scroll-book h1, .scroll-book h2, .chap-tag { color: #000 !important; }
 }
+
+/* ===== PHASE 7: BACK TO TOP BUTTON ===== */
+#back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--gold);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 300;
+}
+#back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+#back-to-top:hover {
+  filter: brightness(1.1);
+}
+@media print { #back-to-top { display: none !important; } }

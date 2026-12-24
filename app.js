@@ -539,3 +539,18 @@ renderAll = function () {
 };
 
 renderAll();
+
+// ===== PHASE 7: BACK TO TOP BUTTON =====
+(function () {
+  if (document.getElementById("back-to-top")) return;
+  const btn = document.createElement("button");
+  btn.id = "back-to-top";
+  btn.title = "Back to top";
+  btn.textContent = "↑";
+  btn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  document.body.appendChild(btn);
+
+  window.addEventListener("scroll", () => {
+    btn.classList.toggle("show", window.scrollY > 320);
+  });
+})();
