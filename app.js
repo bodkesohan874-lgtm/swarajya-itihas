@@ -554,3 +554,33 @@ renderAll();
     btn.classList.toggle("show", window.scrollY > 320);
   });
 })();
+
+// ===== PHASE 9: ROYAL FOOTER =====
+function renderFooter() {
+  let footer = document.getElementById("royal-footer");
+  if (!footer) {
+    footer = document.createElement("footer");
+    footer.id = "royal-footer";
+    footer.className = "royal-footer";
+    document.body.appendChild(footer);
+  }
+  const isEn = currentLang === "en";
+  footer.innerHTML = `
+    <div class="footer-links">
+      <button class="footer-link-btn" onclick="switchPortal('home')">${isEn ? "Home" : "मुख्यपृष्ठ"}</button>
+      <button class="footer-link-btn" onclick="switchPortal('granth')">${isEn ? "Granth" : "ग्रंथ"}</button>
+      <button class="footer-link-btn" onclick="switchPortal('kille')">${isEn ? "Kille" : "किल्ले"}</button>
+      <button class="footer-link-btn" onclick="switchPortal('arena')">${isEn ? "Quiz Arena" : "प्रश्नमंजुषा"}</button>
+      <button class="footer-link-btn" onclick="openSearch()">${isEn ? "Search" : "शोध"}</button>
+    </div>
+    <div>${isEn ? "Built with pride by" : "निर्मिती:"} <a href="https://github.com/bodkesohan874-lgtm" target="_blank" rel="noopener">Sohan Bodke</a> • Swarajya Granth</div>
+    <div class="footer-hint">${isEn ? "Shortcuts: Ctrl+K (Search) • ← / → (Previous / Next Chapter)" : "शॉर्टकट्स: Ctrl+K (शोध) • ← / → (मागील / पुढील धडा)"}</div>
+  `;
+}
+
+const _origRenderAllP9 = renderAll;
+renderAll = function () {
+  _origRenderAllP9();
+  renderFooter();
+};
+renderFooter();

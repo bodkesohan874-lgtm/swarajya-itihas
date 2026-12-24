@@ -227,3 +227,58 @@ body {
   filter: brightness(1.1);
 }
 @media print { #back-to-top { display: none !important; } }
+
+/* ===== PHASE 9: ROYAL FOOTER & MOBILE POLISH ===== */
+.royal-footer {
+  text-align: center;
+  padding: 1.6rem 1.2rem 2.2rem;
+  border-top: 1px solid rgba(184, 134, 11, 0.35);
+  background: rgba(15, 10, 8, 0.65);
+  color: #d9c7a3;
+  font-family: "Inter", "Noto Sans Devanagari", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.royal-footer a {
+  color: #f0b84c;
+  text-decoration: none;
+  font-weight: 600;
+}
+.royal-footer a:hover {
+  text-decoration: underline;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+.footer-link-btn {
+  background: none;
+  border: none;
+  color: #f0b84c;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.footer-link-btn:hover { text-decoration: underline; }
+.footer-hint {
+  font-size: 0.78rem;
+  color: #a9987d;
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 0.5rem 3.5%; justify-content: center; }
+  .main-nav { justify-content: center; }
+  .nav-btn { font-size: 0.78rem; padding: 0.28rem 0.55rem; }
+  .brand { font-size: 1.28rem; width: 100%; text-align: center; }
+  .pills-bar { top: auto; position: static; padding: 0.55rem 3.5%; }
+  .stage { padding: 0 0.7rem; margin-top: 1rem; }
+  .book-pager { flex-direction: column; align-items: stretch; }
+  .pager-mid { justify-content: center; }
+  #back-to-top { right: 14px; bottom: 16px; width: 40px; height: 40px; }
+}
+@media print { .royal-footer { display: none !important; } }
