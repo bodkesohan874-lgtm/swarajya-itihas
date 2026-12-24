@@ -476,7 +476,7 @@ function injectDailyQuote() {
 const _origRenderAllP5 = renderAll;
 renderAll = function () {
   _origRenderAllP5();
-  injectDailyQuote();
+  // injectDailyQuote removed
 };
 
 if ("serviceWorker" in navigator) {
@@ -584,3 +584,6 @@ renderAll = function () {
   renderFooter();
 };
 renderFooter();
+
+(function(){ const q = document.getElementById('daily-quote-box'); if(q) q.remove(); })();
+
