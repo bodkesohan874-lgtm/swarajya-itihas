@@ -37,7 +37,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   background: var(--bg); color: var(--ink); min-height: 100vh;
-  font-family: "EB Garamond", "Noto Sans Devanagari", Georgia, serif;
+  font-family: "Lora", "Noto Sans Devanagari", Georgia, serif;
 }
 .hidden { display: none !important; }
 
@@ -48,7 +48,7 @@ body {
   position: sticky; top: 0; z-index: 200; gap: 0.6rem; flex-wrap: wrap;
   backdrop-filter: blur(8px);
 }
-.brand { font-family: "Rozha One", "Noto Sans Devanagari", serif; font-size: 1.45rem; color: #e5a93c; cursor: pointer; }
+.brand { font-family: "Cinzel", "Noto Serif Devanagari", serif; font-size: 1.45rem; color: #e5a93c; cursor: pointer; }
 .main-nav { display: flex; gap: 0.3rem; flex-wrap: wrap; }
 .nav-btn {
   background: transparent; border: 1px solid transparent; color: #e6d6b5;
@@ -105,7 +105,7 @@ body {
   font-family: "Inter", "Noto Sans Devanagari", sans-serif; font-size: 0.78rem;
   color: var(--accent); font-weight: 700; margin-bottom: 0.4rem;
 }
-.scroll-book h1 { font-family: "Rozha One", "Noto Sans Devanagari", serif; font-size: clamp(1.9rem,4vw,2.7rem); text-align: center; line-height: 1.2; }
+.scroll-book h1 { font-family: "Cinzel", "Noto Serif Devanagari", serif; font-size: clamp(1.9rem,4vw,2.7rem); text-align: center; line-height: 1.2; }
 .divider { text-align: center; color: var(--gold); font-size: 1.15rem; letter-spacing: 0.45rem; margin: 0.7rem 0 1.2rem; }
 .chap-lead { text-align: center; font-size: calc(1.12rem * var(--read-scale)); font-style: italic; color: var(--muted); max-width: 720px; margin: 0 auto 1.5rem; }
 .hero-actions { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; }
@@ -117,7 +117,7 @@ body {
 }
 .dash-card:hover { transform: translateY(-3px); }
 .dash-icon { font-size: 1.6rem; display: block; margin-bottom: 0.25rem; }
-.dash-card h3 { font-family: "Rozha One", serif; font-size: 1.55rem; color: var(--accent); }
+.dash-card h3 { font-family: "Cinzel", "Noto Serif Devanagari", serif; font-size: 1.55rem; color: var(--accent); }
 .dash-card p { font-family: "Inter", "Noto Sans Devanagari", sans-serif; font-size: 0.85rem; color: var(--muted); }
 
 .bm-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
@@ -127,9 +127,9 @@ body {
 .progress-track { height: 6px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; }
 .progress-fill { height: 100%; width: 5%; background: linear-gradient(90deg, #b8860b, #ff7a2f); border-radius: 99px; transition: width 0.3s ease; }
 
-.scroll-book h2 { font-family: "Rozha One", "Noto Sans Devanagari", serif; font-size: calc(1.42rem * var(--read-scale)); color: var(--accent); margin: 1.5rem 0 0.55rem; border-bottom: 1px solid rgba(184,134,11,0.35); padding-bottom: 0.25rem; }
+.scroll-book h2 { font-family: "Cinzel", "Noto Serif Devanagari", serif; font-size: calc(1.42rem * var(--read-scale)); color: var(--accent); margin: 1.5rem 0 0.55rem; border-bottom: 1px solid rgba(184,134,11,0.35); padding-bottom: 0.25rem; }
 .scroll-book p { font-size: calc(1.16rem * var(--read-scale)); line-height: 1.82; margin-bottom: 1rem; text-align: justify; }
-.scroll-book p.dropcap::first-letter { font-family: "Rozha One", serif; font-size: calc(3.3rem * var(--read-scale)); float: left; line-height: 0.84; padding-right: 0.5rem; color: var(--accent); }
+.scroll-book p.dropcap::first-letter { font-family: "Cinzel", "Noto Serif Devanagari", serif; font-size: calc(3.3rem * var(--read-scale)); float: left; line-height: 0.84; padding-right: 0.5rem; color: var(--accent); }
 .scroll-book ul { margin: 0.5rem 0 1.1rem 1.5rem; font-size: calc(1.1rem * var(--read-scale)); line-height: 1.78; }
 .scroll-book li { margin-bottom: 0.42rem; }
 .pull-quote { border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 0.9rem 1rem; margin: 1.4rem 0; text-align: center; font-style: italic; font-size: calc(1.2rem * var(--read-scale)); color: var(--accent); }
@@ -148,7 +148,7 @@ body {
 
 .archive-list { display: flex; flex-direction: column; gap: 0.9rem; }
 .archive-row { border-left: 3px solid var(--accent); background: var(--surface); padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; }
-.archive-row h3 { font-family: "Rozha One", "Noto Sans Devanagari", serif; font-size: 1.22rem; color: var(--accent); margin-bottom: 0.25rem; }
+.archive-row h3 { font-family: "Cinzel", "Noto Serif Devanagari", serif; font-size: 1.22rem; color: var(--accent); margin-bottom: 0.25rem; }
 .archive-row p { font-size: calc(1.04rem * var(--read-scale)); margin-bottom: 0; text-align: left; }
 
 .quiz-box { margin-top: 1.6rem; padding: 1.3rem 1.4rem; background: var(--surface); border: 1px solid rgba(184,134,11,0.5); border-radius: 10px; font-family: "Inter", "Noto Sans Devanagari", sans-serif; }
@@ -179,3 +179,4 @@ body {
   .scroll-book { padding: 1.7rem 1.2rem; }
   .scroll-book p { text-align: left; }
 }
+

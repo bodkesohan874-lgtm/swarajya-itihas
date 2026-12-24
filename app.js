@@ -421,3 +421,23 @@ document.addEventListener("keydown", (e) => {
 });
 
 injectReaderTools();
+
+// ===== FIX: HERO CARD BILINGUAL TEXT =====
+const _origRenderAllHeroFix = renderAll;
+renderAll = function () {
+  _origRenderAllHeroFix();
+  const isEn = currentLang === "en";
+  const ht = document.getElementById("hero-tag");
+  const h1 = document.getElementById("hero-title");
+  const hs = document.getElementById("hero-sub");
+  const c1 = document.getElementById("hero-cta1");
+  const c2 = document.getElementById("hero-cta2");
+  if (ht) ht.textContent = isEn ? "Digital Maratha History Portal" : "डिजिटल मराठा इतिहास पोर्टल";
+  if (h1) h1.textContent = isEn ? "Swarajya Granth" : "स्वराज्य ग्रंथ";
+  if (hs) hs.textContent = isEn
+    ? "Explore the complete journey of Hindavi Swaraj—19 bilingual chapters, forts directory, legendary warriors, historic glossary, and interactive quizzes."
+    : "हिंदवी स्वराज्याचा संपूर्ण प्रवास अनुभवा — १९ धडे, प्रमुख किल्ले, वीर व सरदार, ऐतिहासिक शब्दकोश आणि प्रश्नमंजुषा.";
+  if (c1) c1.textContent = isEn ? "Open Granth →" : "ग्रंथ उघडा →";
+  if (c2) c2.textContent = isEn ? "🔍 Search Archive (Ctrl+K)" : "🔍 शोध घ्या (Ctrl+K)";
+};
+renderAll();
