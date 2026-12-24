@@ -1,12 +1,66 @@
 ﻿window.heroesData = [
-  { en: { badge: "Rajmata", name: "Rajmata Jijabai", desc: "Mother & mentor of Shivaji Maharaj; rebuilt Pune and instilled Swarajya values." }, mr: { badge: "राजमाता", name: "राजमाता जिजाबाई", desc: "शिवरायांच्या आई व प्रेरक शक्ती; पुण्याचे नवनिर्माण व स्वराज्य संस्कार." } },
-  { en: { badge: "Mavala", name: "Tanaji Malusare", desc: "Hero of the Battle of Kondhana (Sinhagad) in February 1670." }, mr: { badge: "मावळा", name: "तानाजी मालुसरे", desc: "फेब्रुवारी १६७० च्या सिंहगड लढाईतील महान पराक्रमी." } },
-  { en: { badge: "Mavala", name: "Bajiprabhu Deshpande", desc: "Defended Pavankhind to ensure Maharaj reached Vishalgad safely." }, mr: { badge: "मावळा", name: "बाजीप्रभू देशपांडे", desc: "पावनखिंड लढवून महाराजांना सुखरूप विशाळगडावर पोहोचवले." } },
-  { en: { badge: "Intelligence", name: "Bahirji Naik", desc: "Chief of intelligence; provided accurate info for Surat, Agra & Lal Mahal raids." }, mr: { badge: "गुप्तहेर प्रमुख", name: "बहिर्जी नाईक", desc: "सुरत, आग्रा व लाल महाल मोहिमांमध्ये अचूक गुप्त माहिती पुरवणारे प्रमुख." } },
-  { en: { badge: "Senapati", name: "Hambirrao Mohite", desc: "Commander-in-Chief during the 1674 coronation and crucial in Sambhaji Maharaj's era." }, mr: { badge: "सरसेनापती", name: "हंबीरराव मोहिते", desc: "राज्याभिषेककालीन सरसेनापती; संभाजी महाराजांच्या काळात भक्कम साथ." } },
-  { en: { badge: "Navy Chief", name: "Kanhoji Angre", desc: "Legendary Sarkhel (Admiral) of the Maratha Navy who kept Konkan unconquered." }, mr: { badge: "आरमार प्रमुख", name: "कान्होजी आंग्रे", desc: "मराठा आरमाराचे पराक्रमी सरखेल; कोकण किनारा अजिंक्य ठेवला." } },
-  { en: { badge: "Queen", name: "Maharani Tarabai", desc: "Led the Maratha resistance against Aurangzeb after 1700." }, mr: { badge: "राणी", name: "महाराणी ताराबाई", desc: "१७०० नंतर औरंगजेबाविरुद्ध स्वातंत्र्ययुद्धाचे नेतृत्व केले." } },
-  { en: { badge: "General", name: "Santaji & Dhanaji", desc: "Swift cavalry commanders who harassed Mughal forces tirelessly." }, mr: { badge: "सेनानी", name: "संताजी घोरपडे व धनाजी जाधव", desc: "गनिमी काव्याने मुघल फौजांना हैराण करणारे शूर सेनानी." } },
-  { en: { badge: "Stateswoman", name: "Ahilyabai Holkar", desc: "Renowned ruler of Indore known for justice, temples, and public welfare." }, mr: { badge: "प्रशासक", name: "पुण्यश्लोक अहिल्याबाई होळकर", desc: "न्यायप्रिय प्रशासन, लोककल्याण आणि मंदिर जीर्णोद्धारासाठी प्रसिद्ध." } },
-  { en: { badge: "Statesman", name: "Mahadji Shinde", desc: "Revived Maratha influence in North India and Delhi after Panipat." }, mr: { badge: "सेनानी/मुत्सद्दी", name: "महादजी शिंदे", desc: "पानिपतनंतर उत्तर भारतात व दिल्लीत पुन्हा मराठा दबदबा निर्माण केला." } }
+  {
+    en: { name: "Chhatrapati Shivaji Maharaj (1630–1680)", badge: "Founder of Hindavi Swaraj", desc: "Visionary king, military strategist, Father of the Indian Navy, and benevolent administrator who united Maharashtra under a just, secular, and welfare-oriented Swarajya." },
+    mr: { name: "छत्रपती शिवाजी महाराज (१६३०–१६८०)", badge: "हिंदवी स्वराज्याचे संस्थापक", desc: "दूरदृष्टीचे राज्यकर्ते, अद्वितीय रणनीतीकार, भारतीय नौदलाचे जनक आणि सर्व जाती-धर्मांना समान न्याय देणाऱ्या लोककल्याणकारी स्वराज्याचे निर्माते." }
+  },
+  {
+    en: { name: "Rajmata Jijabai (1598–1674)", badge: "Veermata & Guiding Force", desc: "Daughter of Lakhujirao Jadhav and wife of Shahaji Raje. Inspired young Shivaji with stories of dharma, courage, and freedom, rejuvenated Pune, and governed Swarajya during Maharaj's absence." },
+    mr: { name: "राजमाता जिजाबाई (१५९८–१६७४)", badge: "वीरमाता व प्रेरणास्थान", desc: "लखुजीराव जाधवांच्या कन्या आणि शहाजीराजांच्या पत्नी. बालपणीच शिवरायांवर स्वराज्याचे संस्कार केले, पुणे पुन्हा वसवले आणि आग्र्याला गेल्यावर स्वराज्याचा कारभार सांभाळला." }
+  },
+  {
+    en: { name: "Shahaji Raje Bhosale (1594–1664)", badge: "Swarajya Sankalpak", desc: "Valiant general who proved his brilliance at the Battle of Bhatawadi (1624), served as Sar Lashkar in Karnatak, provided Shivaji with a royal seal, skilled teachers, and seasoned ministers." },
+    mr: { name: "शहाजीराजे भोसले (१५९४–१६६४)", badge: "स्वराज्य संकल्पक", desc: "भातवडीच्या लढाईत (१६२४) पराक्रम गाजवणारे शूर सेनानी. शिवरायांना स्वतंत्र राजमुद्रा, उत्तम शिक्षक आणि अनुभवी कारभारी देऊन स्वराज्याची पायाभरणी केली." }
+  },
+  {
+    en: { name: "Chhatrapati Sambhaji Maharaj (1657–1689)", badge: "Dharmaveer & Scholar", desc: "Second Chhatrapati of Swarajya. Fought the Mughals, Siddis, and Portuguese simultaneously for nine years without losing a single battle in spirit, and authored Sanskrit works like Budhbhushanam." },
+    mr: { name: "छत्रपती संभाजी महाराज (१६५७–१६८९)", badge: "धर्मवीर व विद्वान", desc: "स्वराज्याचे दुसरे छत्रपती. सलग नऊ वर्षे मुघल, सिद्धी व पोर्तुगीजांशी अखंड झुंज दिली आणि 'बुधभूषणम' सारखे संस्कृत ग्रंथ रचले." }
+  },
+  {
+    en: { name: "Maharani Tarabai (1675–1761)", badge: "Iron Queen of Marathas", desc: "Wife of Rajaram Maharaj who took command of the Maratha War of Independence in 1700, inspiring armies across the Deccan and exhausting Aurangzeb until his death in 1707." },
+    mr: { name: "महाराणी ताराबाई (१६७५–१७६१)", badge: "मराठ्यांची रणरागिणी", desc: "राजाराम महाराजांच्या निधनानंतर १७०० मध्ये स्वराज्याची सूत्रे हाती घेऊन औरंगजेबाविरुद्धचा स्वातंत्र्यलढा यशस्वीपणे पुढे नेला." }
+  },
+  {
+    en: { name: "Baji Prabhu Deshpande", badge: "Hero of Pavan Khind", desc: "Steadfast Sardar who held the narrow Ghodkhind pass in July 1660 against Siddi Masaud's army, sacrificing his life only after hearing gunfire confirming Shivaji Maharaj had reached Vishalgad safely." },
+    mr: { name: "बाजीप्रभू देशपांडे", badge: "पावनखिंडीचे वीर", desc: "जुलै १६६० मध्ये घोडखिंडीत सिद्धी मसूदच्या सेनेला रोखून धरले आणि विशाळगडावरून तोफा ऐकू आल्यावरच समाधानाने प्राण सोडले." }
+  },
+  {
+    en: { name: "Subhedar Tanaji Malusare", badge: "Lion of Sinhagad", desc: "Loyal comrade from Umrathe who postponed his son Raiba's wedding to recapture Kondana in 1670. Died fighting Udaybhan bravely, prompting Maharaj's words: 'The fort is won, but the lion is dead.'" },
+    mr: { name: "सुभेदार तानाजी मालुसरे", badge: "सिंहगडाचे सिंह", desc: "उमरठे येथील निष्ठावंत सरदार. मुलाचे लग्न पुढे ढकलून १६७० मध्ये कोंढाणा जिंकला आणि उदयभानशी लढताना अमर बलिदान दिले." }
+  },
+  {
+    en: { name: "Murarbaji Deshpande", badge: "Defender of Purandar", desc: "Killadar of Purandar (1665) who fought ferociously against Dilerkhan, rejecting tempting offers of a Mughal Jagir before falling to an arrow." },
+    mr: { name: "मुरारबाजी देशपांडे", badge: "पुरंदरचे झुंजार रक्षक", desc: "१६६५ मध्ये दिलेरखानाचे आमिष धुडकावून पुरंदर किल्ल्याच्या रक्षणासाठी लढता-लढता धारातीर्थी पडलेले महावीर." }
+  },
+  {
+    en: { name: "Shiva Kashid", badge: "Symbol of Ultimate Sacrifice", desc: "A courageous young hairdresser in Shivaji Maharaj's service who resembled him. Disguised himself in the decoy palanquin at Panhala (1660) and sacrificed his life so Maharaj could escape safely." },
+    mr: { name: "शिवा काशीद", badge: "त्यागाचे मूर्तिमंत प्रतीक", desc: "पन्हाळ्याच्या वेढ्यात (१६६०) महाराजांचे सोंग घेऊन दुसऱ्या पालखीत बसून स्वतःचे प्राण अर्पण करणारे शूर सेवक." }
+  },
+  {
+    en: { name: "Jiva Mahala", badge: "Saviour at Pratapgad", desc: "Alert bodyguard who struck down Bada Sayyad the instant he lunged at Shivaji Maharaj during the 1659 Pratapgad encounter, giving rise to the saying: 'Because of Jiva, Shiva was saved.'" },
+    mr: { name: "जिवा महाला", badge: "प्रतापगडावरील रक्षक", desc: "१६५९ मध्ये प्रतापगडावर बडा सय्यदचा वार रोखून शिवरायांचे प्राण वाचवणारे निष्ठावंत अंगरक्षक ('होता जिवा म्हणून वाचला शिवा')." }
+  },
+  {
+    en: { name: "Firangoji Narsala", badge: "Hero of Chakan", desc: "Brave commander who defended Chakan (Sangramdurg) for two months against Shaistakhan's artillery in 1660 and refused an offer to join the Mughal army." },
+    mr: { name: "फिरंगोजी नरसाळा", badge: "चाकणचे रक्षक", desc: "१६६० मध्ये शाहिस्तेखानाच्या अफाट फौजेविरुद्ध चाकण किल्ला दोन महिने झुंजवणारे व मुघल नोकरी नाकारणारे स्वाभिमानी किल्लेदार." }
+  },
+  {
+    en: { name: "Bahirji Naik", badge: "Chief of Intelligence", desc: "Master of espionage and reconnaissance whose exact reports guided every major campaign—including the daring raids on Surat—ensuring zero surprises." },
+    mr: { name: "बहिर्जी नाईक", badge: "गुप्तहेर खात्याचे प्रमुख", desc: "सुरत स्वारीसह सर्व महत्त्वाच्या मोहिमांमध्ये अचूक माहिती पुरवणारे अत्यंत हुशार व निष्ठावंत गुप्तहेर प्रमुख." }
+  },
+  {
+    en: { name: "Maynak Bhandari & Kanhoji Angre", badge: "Naval Guardians", desc: "Dauntless sea commanders who strengthened the Maratha Navy, defended Khanderi and Vijaydurg, and checked English, Portuguese, Dutch, and Siddi fleets along the Konkan coast." },
+    mr: { name: "मायनाक भंडारी व कान्होजी आंग्रे", badge: "सागरी आरमाराचे रक्षक", desc: "इंग्रज, पोर्तुगीज, डच व सिद्धींना कोकण किनाऱ्यावर जरब बसवून खांदेरी व विजयदुर्ग अजिंक्य ठेवणारे थोर नौदल सेनानी." }
+  },
+  {
+    en: { name: "Santaji Ghorpade & Dhanaji Jadhav", badge: "Terror of the Mughals", desc: "Brilliant cavalry commanders during the 27-year War of Independence (1689–1707) whose lightning guerrilla strikes crippled Aurangzeb's supply lines." },
+    mr: { name: "संताजी घोरपडे व धनाजी जाधव", badge: "स्वातंत्र्ययुद्धाचे महानायक", desc: "२७ वर्षांच्या स्वातंत्र्यलढ्यात (१६८९–१७०७) गनिमी काव्याच्या जोरावर मुघल फौजांची दाणादाण उडवणारे अजोड सेनापती." }
+  },
+  {
+    en: { name: "Peshwa Bajirao I (1700–1740)", badge: "Undefeated Cavalry General", desc: "Prime Minister under Chhatrapati Shahu Maharaj who expanded Maratha power rapidly across Malwa, Gujarat, Bundelkhand, and Delhi using unmatched cavalry speed." },
+    mr: { name: "थोरले बाजीराव पेशवे (१७००–१७४०)", badge: "अपराजित सेनानी", desc: "छत्रपती शाहू महाराजांच्या काळात वेगाच्या जोरावर माळवा, गुजरात, बुंदेलखंड व दिल्लीपर्यंत मराठ्यांचा भगवा फडकवणारे थोर पेशवे." }
+  },
+  {
+    en: { name: "Punyashlok Ahilyabai Holkar (1725–1795)", badge: "Philosopher Queen", desc: "Just and visionary ruler of Indore celebrated for public welfare, building ghats, wells, roads, and restoring historic temples across India." },
+    mr: { name: "पुण्यश्लोक अहिल्याबाई होळकर (१७२५–१७९५)", badge: "लोककल्याणकारी राणी", desc: "न्यायप्रिय राज्यकारभार, रस्ते, विहिरी, घाट आणि देशभरातील प्राचीन मंदिरांच्या जीर्णोद्धारासाठी आजही वंदनीय असलेल्या महान राणी." }
+  }
 ];
