@@ -441,3 +441,48 @@ renderAll = function () {
   if (c2) c2.textContent = isEn ? "🔍 Search Archive (Ctrl+K)" : "🔍 शोध घ्या (Ctrl+K)";
 };
 renderAll();
+
+// ===== PHASE 5: OFFLINE SERVICE WORKER & DAILY QUOTE =====
+const historicQuotes = [
+  { en: "Freedom is a boon, which everyone has the right to receive.", mr: "स्वातंत्र्य हे प्रत्येकाचे मूलभूत वरदान आहे." },
+  { en: "The essence of the whole kingdom is forts. — Adnyapatra", mr: "संपूर्ण राज्याचे सार म्हणजे किल्ले. — आज्ञापत्र" },
+  { en: "Even if there were a sword in the hands of everyone, it is willpower that establishes a government.", mr: "सर्वांच्या हातात तलवार असली तरी स्वराज्य हे इच्छाशक्तीनेच उभे राहते." },
+  { en: "Do not bend your head before injustice; stand firm with courage and wisdom.", mr: "अन्यायासमोर कधीही मान झुकवू नका; धैर्य आणि युक्तीने उभे राहा." }
+];
+
+function injectDailyQuote() {
+  const home = document.getElementById("view-home");
+  if (!home) return;
+  let box = document.getElementById("daily-quote-box");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "daily-quote-box";
+    box.className = "scroll-book mini-scroll";
+    box.style.textAlign = "center";
+    home.appendChild(box);
+  }
+  const dayIdx = new Date().getDate() % historicQuotes.length;
+  const q = historicQuotes[dayIdx][currentLang];
+  const isEn = currentLang === "en";
+  box.innerHTML = `
+    <div class="chap-tag">${isEn ? "Thought of the Day" : "आजचा विचार"}</div>
+    <p class="pull-quote" style="margin:0.6rem 0 0.9rem;border:none;">“${q}”</p>
+    <button class="pager-btn" onclick="navigator.clipboard.writeText('“${q}” — Swarajya Granth'); this.textContent='${isEn ? "✓ Copied!" : "✓ कॉपी झाले!"}'; setTimeout(()=>this.textContent='${isEn ? "📋 Copy Quote" : "📋 कॉपी करा"}', 1500);">
+      ${isEn ? "📋 Copy Quote" : "📋 कॉपी करा"}
+    </button>
+  `;
+}
+
+const _origRenderAllP5 = renderAll;
+renderAll = function () {
+  _origRenderAllP5();
+  injectDailyQuote();
+};
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+renderAll();
