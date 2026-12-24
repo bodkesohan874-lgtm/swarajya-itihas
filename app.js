@@ -325,3 +325,99 @@ document.querySelectorAll("#arena-cats .f-btn").forEach(btn => {
 });
 
 renderAll();
+
+// ===== PHASE 3: AUDIO READER, SHARE/COPY & KEYBOARD NAVIGATION =====
+let isSpeaking = false;
+
+function toggleSpeak() {
+  if (!("speechSynthesis" in window)) {
+    alert(currentLang === "en" ? "Audio reading is not supported in this browser." : "या ब्राउझरमध्ये ऑडिओ वाचन उपलब्ध नाही.");
+    return;
+  }
+  if (isSpeaking) {
+    window.speechSynthesis.cancel();
+    isSpeaking = false;
+    updateAudioBtn();
+    return;
+  }
+  const ch = window.chaptersData[currentIdx];
+  const d = ch[currentLang];
+  const temp = document.createElement("div");
+  temp.innerHTML = d.html;
+  const plainText = `${d.title}. ${d.lead}. ${temp.textContent}`;
+
+  const utter = new SpeechSynthesisUtterance(plainText);
+  utter.lang = currentLang === "en" ? "en-IN" : "mr-IN";
+  utter.rate = 0.95;
+  utter.onend = () => { isSpeaking = false; updateAudioBtn(); };
+  utter.onerror = () => { isSpeaking = false; updateAudioBtn(); };
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+  isSpeaking = true;
+  updateAudioBtn();
+}
+
+function updateAudioBtn() {
+  const btn = document.getElementById("audio-btn");
+  if (!btn) return;
+  const isEn = currentLang === "en";
+  btn.textContent = isSpeaking
+    ? (isEn ? "⏹ Stop Audio" : "⏹ थांबवा")
+    : (isEn ? "🔊 Listen" : "🔊 ऐका");
+}
+
+function shareChapter() {
+  const ch = window.chaptersData[currentIdx];
+  const text = `${ch[currentLang].title} — ${ch[currentLang].lead}\n${window.location.href}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("share-btn");
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = currentLang === "en" ? "✓ Copied!" : "✓ कॉपी झाले!";
+    setTimeout(() => { btn.textContent = old; }, 1600);
+  });
+}
+
+function injectReaderTools() {
+  const mid = document.querySelector(".pager-mid");
+  if (!mid || document.getElementById("audio-btn")) return;
+  const audioBtn = document.createElement("button");
+  audioBtn.id = "audio-btn";
+  audioBtn.className = "pager-btn";
+  audioBtn.onclick = toggleSpeak;
+
+  const shareBtn = document.createElement("button");
+  shareBtn.id = "share-btn";
+  shareBtn.className = "pager-btn";
+  shareBtn.textContent = currentLang === "en" ? "↗ Share" : "↗ शेअर";
+  shareBtn.onclick = shareChapter;
+
+  mid.prepend(shareBtn);
+  mid.prepend(audioBtn);
+  updateAudioBtn();
+}
+
+// Wrap renderChapter to keep tools updated & stop audio on chapter change
+const _origRenderChapterP3 = renderChapter;
+renderChapter = function () {
+  if (isSpeaking && "speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    isSpeaking = false;
+  }
+  _origRenderChapterP3();
+  injectReaderTools();
+  const sBtn = document.getElementById("share-btn");
+  if (sBtn) sBtn.textContent = currentLang === "en" ? "↗ Share" : "↗ शेअर";
+  updateAudioBtn();
+};
+
+// Arrow keys navigation inside Granth view
+document.addEventListener("keydown", (e) => {
+  if (currentView !== "granth") return;
+  if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA") return;
+  if (e.key === "ArrowLeft" && currentIdx > 0) openChapter(currentIdx - 1);
+  if (e.key === "ArrowRight" && currentIdx < window.chaptersData.length - 1) openChapter(currentIdx + 1);
+});
+
+injectReaderTools();
