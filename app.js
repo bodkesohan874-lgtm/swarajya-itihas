@@ -1,7 +1,5 @@
 ﻿let currentLang = "en";
 let currentChapIdx = 0;
-let quizIdx = 0;
-let quizScore = 0;
 
 function renderSidebar() {
   const nav = document.getElementById("chapter-nav");
@@ -24,22 +22,25 @@ function renderChapter() {
   const data = ch[currentLang];
   const container = document.getElementById("chapter-content");
 
-  if (data.isQuiz) {
-    container.innerHTML = `
-      <span class="chap-eyebrow">${data.eyebrow}</span>
-      <h1>${data.title}</h1>
-      <p class="chap-lead">${data.lead}</p>
-      <div id="quiz-area" class="quiz-box"></div>
-    `;
-    renderQuiz();
-  } else {
-    container.innerHTML = `
-      <span class="chap-eyebrow">${data.eyebrow}</span>
-      <h1>${data.title}</h1>
-      <p class="chap-lead">${data.lead}</p>
-      ${data.html}
-    `;
+  let quizHtml = "";
+  if (ch.quiz && ch.quiz.length) {
+    const qTitle = currentLang === "en" ? "Quick Check" : "त्वरित सराव प्रश्न";
+    quizHtml = `<div class="quiz-box"><h3>${qTitle}</h3>` + ch.quiz.map((qObj, qi) => {
+      const q = qObj[currentLang];
+      return `
+        <p style="margin-top:0.8rem"><strong>${qi + 1}. ${q.q}</strong></p>
+        ${q.opts.map((o, oi) => `<button class="quiz-option" onclick="checkMiniAns(this, ${oi}, ${q.ans})">${o}</button>`).join("")}
+      `;
+    }).join("") + `</div>`;
   }
+
+  container.innerHTML = `
+    <span class="chap-eyebrow">${data.eyebrow}</span>
+    <h1>${data.title}</h1>
+    <p class="chap-lead">${data.lead}</p>
+    ${data.html}
+    ${quizHtml}
+  `;
 
   document.getElementById("prev-chap").disabled = currentChapIdx === 0;
   document.getElementById("next-chap").disabled = currentChapIdx === window.chaptersData.length - 1;
@@ -48,35 +49,16 @@ function renderChapter() {
   document.getElementById("pager-indicator").textContent = `${currentChapIdx + 1} / ${window.chaptersData.length}`;
 }
 
-function renderQuiz() {
-  const area = document.getElementById("quiz-area");
-  if (!area) return;
-  const total = window.quizQuestions.length;
-  if (quizIdx >= total) {
-    const lbl = currentLang === "en" ? "Your Score:" : "तुमचे गुण:";
-    const btn = currentLang === "en" ? "Restart Quiz" : "पुन्हा सुरू करा";
-    area.innerHTML = `<h2>${lbl} ${quizScore} / ${total}</h2><button class="pager-btn primary" onclick="restartQuiz()">${btn}</button>`;
-    return;
+function checkMiniAns(btn, chosen, correct) {
+  const siblings = btn.parentElement.querySelectorAll(".quiz-option");
+  siblings.forEach(b => (b.disabled = true));
+  if (chosen === correct) {
+    btn.classList.add("correct");
+  } else {
+    btn.classList.add("wrong");
+    siblings[correct].classList.add("correct");
   }
-  const qObj = window.quizQuestions[quizIdx][currentLang];
-  const nextLbl = currentLang === "en" ? "Next Question" : "पुढील प्रश्न";
-  area.innerHTML = `
-    <p><strong>${quizIdx + 1}. ${qObj.q}</strong></p>
-    ${qObj.opts.map((o, i) => `<button class="quiz-option" onclick="pickAnswer(this, ${i}, ${qObj.ans})">${o}</button>`).join("")}
-    <button id="q-next" class="pager-btn primary" style="display:none;margin-top:1rem" onclick="nextQuestion()">${nextLbl}</button>
-  `;
 }
-
-function pickAnswer(btn, chosen, correct) {
-  const opts = document.querySelectorAll(".quiz-option");
-  opts.forEach(b => (b.disabled = true));
-  if (chosen === correct) { btn.classList.add("correct"); quizScore++; }
-  else { btn.classList.add("wrong"); opts[correct].classList.add("correct"); }
-  document.getElementById("q-next").style.display = "inline-block";
-}
-
-function nextQuestion() { quizIdx++; renderQuiz(); }
-function restartQuiz() { quizIdx = 0; quizScore = 0; renderQuiz(); }
 
 function goToChapter(idx) {
   currentChapIdx = idx;
