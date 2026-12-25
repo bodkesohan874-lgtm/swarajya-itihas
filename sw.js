@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "swarajya-granth-v22";
+﻿const CACHE_NAME = "swarajya-granth-v23";
 const ASSETS = [
   "./",
   "./index.html",
@@ -32,5 +32,6 @@ self.addEventListener("fetch", (e) => {
     caches.match(e.request).then((cached) => cached || fetch(e.request))
   );
 });
+
 
 
