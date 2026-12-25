@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "swarajya-granth-v20";
+﻿const CACHE_NAME = "swarajya-granth-v21";
 const ASSETS = [
   "./",
   "./index.html",
