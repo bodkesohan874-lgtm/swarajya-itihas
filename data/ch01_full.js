@@ -90,6 +90,8 @@ const ch01Pratilipi = {
   ]
 };
 
-const idx = window.chaptersData.findIndex(c => c.id === "ch01");
+// Always replace Chapter 1 cleanly by num or index 0
+const idx = window.chaptersData.findIndex(c => c.num === "01" || c.id === "ch01" || c.id === "ch1" || c.id === 1);
 if (idx >= 0) window.chaptersData[idx] = ch01Pratilipi;
 else window.chaptersData.unshift(ch01Pratilipi);
+
