@@ -1,94 +1,95 @@
 ﻿window.chaptersData = window.chaptersData || [];
 
-const ch01Full = {
+const ch01Pratilipi = {
   id: "ch01",
   num: "01",
   en: {
-    eyebrow: "Chapter 01 • Detailed Textbook Edition",
-    title: "Maharashtra Before Shivaji",
-    lead: "An in-depth look at the political fragmentation, oppression under rival sultanates, economic distress of the peasantry, and the awakening that prepared Maharashtra for Hindavi Swaraj.",
+    eyebrow: "Chapter 01 • Narrative Episode",
+    title: "The Dark Night Before Dawn",
+    lead: "An immersive Pratilipi-style historical narrative set in early 17th-century Maharashtra—before the rise of Chhatrapati Shivaji Maharaj.",
     html: `
-      <p class="dropcap">Shivaji Maharaj was a great man. We celebrate his birth anniversary every year with great pomp and reverence. Children sing songs and powadas in his honour, garland his statue, and say <em>'Shivaji Maharaj ki Jai'</em>. Yet to truly understand the magnitude of what Chhatrapati Shivaji Maharaj achieved, we must first travel back roughly four hundred years—to the early seventeenth century—and look closely at the exact condition of Maharashtra before his birth.</p>
+      <p class="dropcap">It was the scorching afternoon of 1628. Along the dusty ridge of a small village in the Pune pargana, an old farmer named Ganba stood silently at the edge of his field, staring at the trampled stalks of jowar that had only yesterday swayed green in the breeze. His six months of sweat, his borrowed seeds, his family's only hope for the coming winter—all of it had been crushed beneath the hooves of two thousand Adilshahi horses within half an hour.</p>
 
-      <h2>1. A Land Under Foreign Rulers</h2>
-      <p>Following the fall of the Yadava dynasty of Devagiri, Maharashtra had lost its independence for over three centuries. During the early 1600s, the land was torn apart and ruled by rival powers who treated the region merely as a source of tax revenue and military recruits:</p>
-      <ul>
-        <li><strong>The Nizamshahi of Ahmadnagar:</strong> Ruled much of the northern and central regions of Maharashtra, including Pune, Junnar, and Ahmadnagar.</li>
-        <li><strong>The Adilshahi of Bijapur:</strong> Ruled southern Maharashtra, parts of Konkan, Satara, and Solapur.</li>
-        <li><strong>The Mughal Empire:</strong> Centered in Delhi, constantly marching south to conquer both Ahmadnagar and Bijapur.</li>
-        <li><strong>Coastal Maritime Powers:</strong> Along the western Arabian Sea coast, the <strong>Portuguese</strong> had established themselves in Goa and Vasai, the <strong>Siddis</strong> held the sea fort of Janjira, and European traders like the English, Dutch, and French were quietly building factories and naval strength.</li>
-      </ul>
-      <div class="fact-strip"><strong>Political Instability</strong>The Sultan of Bijapur and the Nizamshah of Ahmadnagar were rarely at peace. They constantly fought each other using the fertile soil of Maharashtra as their battlefield. Every time an army marched across a valley, villages were destroyed.</div>
+      <p>Behind him, his wife wiped her tears with the edge of her worn saree. Inside their small mud hut, two hungry children waited for bhakri that would not come that night. Nobody dared to shout. Nobody dared to stop the soldiers. For in that dark century, the common Marathi peasant had learned one bitter truth: <em>the sword belonged to strangers, and the suffering belonged to the soil.</em></p>
 
-      <h2>2. The Plight of the Common People (Ryot)</h2>
-      <p>Because the kings sat in distant capitals like Bijapur and Ahmadnagar, the real suffering fell upon the ordinary villagers—the farmers (<em>kunbis</em>), artisans (<em>balutedars</em>), and labourers. They were trapped between war, famine, and corruption:</p>
-      <ul>
-        <li><strong>Wars on Standing Crops:</strong> Thousands of horsemen and elephants marched straight through green fields. Within an hour, a farmer's six months of hard labour was trampled into dust.</li>
-        <li><strong>Heavy Taxation:</strong> Even when the monsoons failed and crops dried up, revenue collectors demanded the full tax (<em>mahasul</em>) without mercy. Those who could not pay faced beatings, imprisonment, or the loss of their ancestral land.</li>
-        <li><strong>Absence of Fair Justice:</strong> There was no reliable court for the poor. Bribery and brute force decided disputes. If a village suffered injustice, there was no one in the sultan's distant court to hear their cry.</li>
-        <li><strong>Insecurity for Families:</strong> Villages were frequently raided by roving bands of soldiers and dacoits. Women, children, and elders lived in constant anxiety after sunset.</li>
-      </ul>
+      <p>“Who will hear us, Ganba?” his neighbour whispered as the dust finally settled in the distance. “The Sultan sits in Bijapur, miles away behind stone palaces. And the Nizamshah in Ahmadnagar is too busy fighting his own ministers and running from the Mughals.”</p>
 
-      <h2>3. The Condition of the Maratha Sardars</h2>
-      <p>It was not as though Maharashtra lacked brave warriors. On the contrary, the Sahyadris produced some of the fiercest fighters in India. Famous Maratha noble families—the <strong>Bhosales of Verul</strong>, the <strong>Jadhavs of Sindkhed</strong>, the <strong>Nimbalkars of Phaltan</strong>, the <strong>Ghorpades of Mudhol</strong>, the <strong>Moreys of Javali</strong>, and the <strong>Savants of Wadi</strong>—held high ranks in the Nizamshahi and Adilshahi armies.</p>
-      <p>However, there was a tragic flaw in their mindset: they were deeply attached to their hereditary estates, known as <strong>Watans</strong>. To protect or expand a single village watan, one Maratha chief willingly fought another Maratha chief under the flag of a foreign sultan. They shed their blood generously, but always for someone else's throne—never for their own land.</p>
-      <div class="fact-strip"><strong>The Great Irony</strong>The bravery of the Marathas was used by the very rulers who kept Maharashtra divided. The sultans knew that as long as Deshmukhs and Watandars fought each other, they would never unite to demand freedom.</div>
+      <p>Ganba sighed, picking up a handful of dry, broken grain. “Not a single king looks at us,” he murmured. “They only send their tax collectors when the harvest ends—even if the clouds give no rain, even if the horses eat our crop. If we cannot pay, they take our bullocks. If we speak back, they lock us up.”</p>
 
-      <h2>4. The Cultural and Social Darkness</h2>
-      <p>In the midst of constant warfare, local culture and language also suffered. Court administration was carried out mostly in Persian rather than Marathi. Many ancient temples fell into disrepair, traditional schools struggled to survive, and the common man gradually began to accept slavery and humiliation as his fate. It felt as though Maharashtra had forgotten the taste of freedom.</p>
+      <h2>A Broken Land Under Distant Thrones</h2>
+      <p>This was not just Ganba's story; it was the story of almost every village between the Godavari and the Krishna. Nearly three hundred years had passed since the proud Yadava dynasty of Devagiri had fallen. Since then, Maharashtra had forgotten what it meant to breathe free air.</p>
 
-      <h2>5. The First Ray of Hope</h2>
-      <p>Even in this dark hour, two quiet forces kept the soul of Maharashtra alive. First were the <strong>Saints</strong> (Dnyaneshwar, Namdev, Eknath, Tukaram, and Ramdas), who spoke in simple Marathi and reminded people that all human beings are equal and fearless before God. Second was the rise of a rare visionary leader—<strong>Shahaji Raje Bhosale</strong>—who began imagining a day when Marathi people would rule themselves. Out of this background, in 1630, Chhatrapati Shivaji Maharaj was born to turn despair into <strong>Hindavi Swaraj</strong>.</p>
+      <p>The northern and central valleys bowed to the <strong>Nizamshahi of Ahmadnagar</strong>, while the southern plains answered to the <strong>Adilshahi of Bijapur</strong>. Looming above both from the far north was the vast, hungry shadow of the <strong>Mughal Empire</strong> of Delhi, whose emperors constantly poured armies down the Vindhya passes. And out west, where the Sahyadri hills met the roaring Arabian Sea, foreign flags fluttered arrogantly—the <strong>Portuguese</strong> in Goa and Vasai, the <strong>Siddis</strong> inside the rocky sea fort of Janjira, and European merchants quietly sharpening their cannons behind trading warehouses.</p>
 
-      <blockquote class="pull-quote">“When Shivaji Maharaj was born, Maharashtra was not just waiting for a king—it was waiting for justice, dignity, and the courage to stand on its own feet.”</blockquote>
+      <p>Every time two distant sultans quarrelled, they chose the fertile valleys of Maharashtra as their chessboard. Villages turned to ash overnight. Markets went quiet. Ancient stone temples stood neglected, their bells silent as if waiting for someone to wake them.</p>
+
+      <h2>The Tragedy of the Brave</h2>
+      <p>Yet the saddest irony of all was not the strength of the foreigners—it was the blindness of Maharashtra's own warriors. The Sahyadri hills were filled with fearless Maratha sardars: the <strong>Bhosales of Verul</strong>, the <strong>Jadhavs of Sindkhed</strong>, the <strong>Nimbalkars of Phaltan</strong>, the <strong>Ghorpades of Mudhol</strong>, the <strong>Moreys of Javali</strong>. Every one of them could scatter an enemy squadron with a single charge.</p>
+
+      <p>In the dimly lit courtyard of a village wada that same evening, two young Maratha riders argued bitterly over a patch of hereditary land—a <em>watan</em>. Their voices rose in anger, hands resting on the hilts of their swords.</p>
+
+      <p>“That boundary belongs to my grandfather's watan!” one shouted. “If I have to take ten horsemen to the Adilshah and burn your village to keep it, I will!”</p>
+
+      <p>“Try it!” the other spat back. “I already have a letter from the Nizamshahi court. Before the sun rises, your wada will be mine!”</p>
+
+      <p>An elderly Patil sat quietly in the corner, watching them with tired eyes. He knew the sultans loved these quarrels. As long as Maratha lions tore at each other's throats for a single village title or a strip of watan, they would never look up and realize that the entire forest was being ruled by outsiders.</p>
+
+      <h2>The Whispers of Hope</h2>
+      <p>After sunset, when the village gates were bolted tightly against dacoits and roaming soldiers, a faint oil lamp flickered near the village temple. A handful of exhausted villagers gathered on the cool stone steps as an old wandering bard softly struck his ektara and began singing an abhanga of <strong>Sant Tukaram</strong> and <strong>Sant Dnyaneshwar</strong>.</p>
+
+      <p>In simple, living Marathi—not the Persian of the courts, but the warm language of their mothers—the song reminded them that God did not create them to be slaves forever. Across Maharashtra, from Pandharpur to the remote peaks of the Sahyadris, the saints were quietly stitching broken hearts back together. They were teaching ordinary farmers, potters, weavers, and women to stand tall without fear.</p>
+
+      <p>And far away in the hills near Junnar, inside the towering stone walls of <strong>Shivneri Fort</strong>, history was preparing its answer. Just two years later, in February 1630, a child would be born to Veermata Jijabai and Shahaji Raje Bhosale—a child who would refuse to bow to distant thrones, unite the scattered lions of Maharashtra, and turn this long, dark night into the golden dawn of <strong>Hindavi Swaraj</strong>.</p>
+
+      <blockquote class="pull-quote">“The soil was drenched in tears and silence—until one voice rose from Shivneri to ask why a brave people should ever live on their knees.”</blockquote>
     `
   },
   mr: {
-    eyebrow: "धडा ०१ • सविस्तर पाठयपुस्तक आवृत्ती",
-    title: "शिवजन्मापूर्वीचा महाराष्ट्र",
-    lead: "सतरावे शतक सुरू होताना परकीय सुलतानांच्या संघर्षात, दुष्काळात, अन्यायात आणि स्वकीय सरदारांच्या वतनदारीच्या भांडणांत होरपळणाऱ्या महाराष्ट्राचे सविस्तर चित्र.",
+    eyebrow: "धडा ०१ • कथात्मक भाग (प्रतिलिपी शैली)",
+    title: "सूर्योदयापूर्वीची ती काळरात्र",
+    lead: "सतरावे शतक सुरू होतानाच्या महाराष्ट्रातील एका सामान्य गावातून सुरू होणारी, जिवंत संवाद आणि भावनांनी भरलेली ऐतिहासिक कथा—शिवजन्मापूर्वीचा खरा महाराष्ट्र.",
     html: `
-      <p class="dropcap">शिवाजी महाराज थोर पुरुष होते. आपण दरवर्षी त्यांची जयंती मोठ्या थाटामाटात साजरी करतो. मुले पोवाडे गातात, पाळणे म्हणतात, त्यांच्या पुतळ्याला हार घालतात आणि मोठ्या अभिमानाने <em>'शिवाजी महाराज की जय!'</em> अशा घोषणा देतात. परंतु छत्रपती शिवाजी महाराजांनी नेमके किती मोठे आणि अशक्यप्राय कार्य केले, हे नीट समजून घ्यायचे असेल तर आपल्याला सुमारे चारशे वर्षे मागे—सतरावे शतक सुरू झाले त्या काळात—जाऊन पाहावे लागेल की शिवजन्मापूर्वी महाराष्ट्राची नेमकी अवस्था कशी होती.</p>
+      <p class="dropcap">इ.स. १६२८ मधली ती तळपती दुपार होती. पुणे परगण्यातील एका छोट्या गावाच्या माळरानावर गणबा नावाचा एक म्हातारा शेतकरी आपल्या शेताच्या बांधावर थकल्या पावलांनी उभा होता. त्याच्या डोळ्यांसमोर फक्त माती आणि तुडवलेली ज्वारीची कणसे होती. अवघ्या अर्ध्या तासापूर्वी आदिलशाहीच्या दोन हजार घोड्यांची फौज या शेतातून धडाधड निघून गेली होती. सहा महिन्यांचे घाम, उसनवारीने आणलेले बियाणे आणि हिवाळ्यासाठी घरातल्या पोराबाळांची एकमेव आशा—सगळे काही त्या घोड्यांच्या टापांखाली चिरडले गेले होते.</p>
 
-      <h2>१. परकीय सत्तांची राजवट</h2>
-      <p>देवगिरीच्या यादवांचे राज्य बुडाल्यानंतर सुमारे तीनशे वर्षे महाराष्ट्राने आपले स्वातंत्र्य गमावले होते. सोळाव्या शतकाच्या अखेरीस आणि सतराव्या शतकाच्या सुरुवातीस महाराष्ट्र कोणत्याही एका स्वतंत्र राजाच्या ताब्यात नव्हता, तर तो वेगवेगळ्या परकीय सत्तांमध्ये विभागला गेला होता:</p>
-      <ul>
-        <li><strong>अहमदनगरची निजामशाही:</strong> पुणे, जुन्नर आणि अहमदनगरसह महाराष्ट्राचा बराचसा उत्तर व मध्य भाग निजामशहाच्या ताब्यात होता.</li>
-        <li><strong>विजापूरची आदिलशाही:</strong> दक्षिण महाराष्ट्र, कोकणातील काही भाग, सातारा आणि सोलापूर परिसरावर आदिलशहाचे राज्य होते.</li>
-        <li><strong>दिल्लीचे मुघल साम्राज्य:</strong> उत्तरेकडील बलाढ्य मुघल बादशहा दख्खन जिंकण्यासाठी निजामशाही आणि आदिलशाहीवर सतत स्वाऱ्या करत होते.</li>
-        <li><strong>समुद्रकिनाऱ्यावरील परकीय सत्ता:</strong> पश्चिम किनाऱ्यावर गोवा व वसई येथे <strong>पोर्तुगीज</strong>, जंजिरा बेटावर <strong>सिद्धी</strong>, तसेच इंग्रज, डच आणि फ्रेंच व्यापारी आपल्या वखारी व आरमारी ताकद वाढवत होते.</li>
-      </ul>
-      <div class="fact-strip"><strong>राजकीय अस्थिरता</strong>आदिलशहा आणि निजामशहा यांच्यात सतत वैर असायचे. त्यांच्या लढाया महाराष्ट्राच्या भूमीवरच लढल्या जात. प्रत्येक वेळी परकीय फौजा या दऱ्याखोऱ्यांतून जात तेव्हा अनेक गावे उद्ध्वस्त होत.</div>
+      <p>त्याच्या मागून आलेल्या बायकोने आपल्या फाटलेल्या पदराने डोळे पुसले. मातीच्या छोट्याशा झोपडीत दोन भुकेलेली पोरे रात्रीच्या भाकरीची वाट पाहत होती. पण कोणातही ओरडण्याची हिंमत नव्हती. कोणातही त्या शिपायांना अडवण्याची ताकद नव्हती. कारण त्या अंधाऱ्या शतकात सामान्य मराठी माणूस एक कडू सत्य शिकून चुकला होता—<em>तलवार परक्यांच्या हातात होती, आणि फक्त दुःख आमच्या मातीच्या वाट्याला आले होते.</em></p>
 
-      <h2>२. सामान्य रयतेचे हाल</h2>
-      <p>सुलतानांच्या राजधान्या विजापूर आणि अहमदनगरसारख्या दूरच्या शहरांत होत्या. त्यामुळे युद्धाचा, दुष्काळाचा आणि भ्रष्टाचाराचा खरा त्रास गावागावांतील सामान्य शेतकरी (कुणबी), बलुतेदार आणि कष्टकरी जनतेला सहन करावा लागे:</p>
-      <ul>
-        <li><strong>उभ्या पिकांचा नाश:</strong> हजारो घोडदळ आणि हत्ती थेट हिरव्यागार शेतातून जात. शेतकऱ्याचे सहा महिन्यांचे कष्ट काही तासांतच मातीत मिसळून जात.</li>
-        <li><strong>जुलमी महसूल वसुली:</strong> पाऊस पडला नाही आणि पिके करपली तरी सरकारी अधिकारी सक्तीने सारा वसूल करत. पैसे न भरणाऱ्यांना मारहाण, कैद किंवा जमिनी जप्त करण्याची शिक्षा होई.</li>
-        <li><strong>न्यायाचा अभाव:</strong> गरीब माणसाला कोठेही दाद मिळत नसे. लाच आणि दंडेलशाहीनेच निवाडे होत. दूरच्या सुलतानाच्या दरबारापर्यंत सामान्य रयतेचा आवाज पोहोचत नसे.</li>
-        <li><strong>असुरक्षित जीवन:</strong> दरोडेखोर आणि लुटारू फौजांची गावांवर सतत धाड पडायची. सूर्यास्त झाल्यानंतर स्त्रिया, मुले आणि वृद्ध माणसे भीतीच्या छायेत जगत असत.</li>
-      </ul>
+      <p>धुरळा जरा खाली बसल्यावर शेजारचा रामजी हळूच जवळ येऊन कुजबुजला, “आपलं कोण ऐकणार गणबा? आदिलशहा विजापुरात उंच वाड्यात बसलाय. आणि अहमदनगरचा निजामशहा तर स्वतःच्याच सरदारांशी भांडण्यात आणि मुघलांच्या भीतीने पळण्यात दंग आहे.”</p>
 
-      <h2>३. मराठा सरदारांची अवस्था</h2>
-      <p>महाराष्ट्रात शूर वीरांची अजिबात कमतरता नव्हती. सह्याद्रीच्या कुशीत अनेक पराक्रमी घराणी होती—<strong>वेरूळचे भोसले</strong>, <strong>सिंदखेडचे जाधव</strong>, <strong>फलटणचे निंबाळकर</strong>, <strong>मुधोळचे घोरपडे</strong>, <strong>जावळीचे मोरे</strong> आणि <strong>वाडीचे सावंत</strong> हे सरदार निजामशाही व आदिलशाहीच्या फौजेत मोठमोठी पदे सांभाळत होते.</p>
-      <p>पण त्यांच्यात एक मोठा दोष होता—त्यांना आपल्या <strong>वतनांचा</strong> अत्यंत मोह होता. एका गावाच्या वतनासाठी किंवा देशमुखीसाठी एक मराठा सरदार दुसऱ्या मराठा सरदाराशी परकीय सुलतानाच्या झेंड्याखाली लढत असे. हे शूर वीर आपले रक्त सांडत, पण ते नेहमी दुसऱ्याच्या सिंहासनासाठी; स्वतःच्या स्वतंत्र राज्यासाठी नव्हे!</p>
-      <div class="fact-strip"><strong>मोठा विरोधाभास</strong>मराठ्यांचे शौर्य हेच महाराष्ट्राला गुलाम ठेवणाऱ्या सुलतानांचे बलस्थान बनले होते. जोपर्यंत देशमुख आणि वतनदार आपापसांतच भांडत आहेत, तोपर्यंत ते एकत्र येऊन स्वातंत्र्य मागणार नाहीत, हे सुलतानांना चांगलेच ठाऊक होते.</div>
+      <p>गणबाने एक दीर्घ उसासा टाकला आणि खाली वाकून तुटलेल्या कणसांची मूठ हातात घेतली. “कुठलाच राजा आपल्याकडे पाहत नाही रे रामजी,” त्याचा आवाज जड झाला होता. “पीक आलं की मात्र यांचे अधिकारी कर मागायला हजर होतात. पाऊस पडला नाही तरी यांना सारा पाहिजे, घोड्यांनी पीक तुडवलं तरी यांना सारा पाहिजे. पैसे दिले नाहीत तर बैलजोडी ओढून नेतात, आणि तोंड उघडलं तर सरळ तुरुंगात डांबतात.”</p>
 
-      <h2>४. सामाजिक आणि सांस्कृतिक अंधार</h2>
-      <p>सततच्या युद्धांमुळे मराठी भाषा आणि संस्कृती यांना राजाश्रय उरला नव्हता. दरबाराचा बहुतांश कारभार मराठीऐवजी फारसी भाषेत चालत असे. अनेक प्राचीन मंदिरांची दुरवस्था झाली होती. सामान्य माणसाला हळूहळू असे वाटू लागले होते की ही गुलामगिरी आणि अन्याय हेच आपले नशीब आहे.</p>
+      <h2>दूरच्या सिंहासनांखाली दबलेली माती</h2>
+      <p>ही केवळ गणबाची गोष्ट नव्हती; गोदावरीपासून कृष्णेपर्यंतच्या जवळपास प्रत्येक गावाची हीच व्यथा होती. देवगिरीच्या यादव साम्राज्याचा अस्त होऊन जवळजवळ तीनशे वर्षे उलटली होती. तेव्हापासून महाराष्ट्राने मोकळ्या हवेत श्वास घेणे काय असते, हे विसरूनच टाकले होते.</p>
 
-      <h2>५. आशेचा पहिला किरण</h2>
-      <p>अशा या दाट अंधारातही दोन शक्तींनी महाराष्ट्राचा आत्मा जिवंत ठेवला. पहिली शक्ती म्हणजे <strong>महाराष्ट्रातील संत</strong> (संत ज्ञानेश्वर, नामदेव, एकनाथ, तुकाराम व समर्थ रामदास), ज्यांनी साध्या मराठी भाषेत लोकांना समता, आत्मविश्वास आणि निर्भयता शिकवली. दुसरी शक्ती म्हणजे <strong>शहाजीराजे भोसले</strong> यांच्यासारखे दूरदृष्टीचे नेतृत्व, ज्यांनी स्वतंत्र मराठी राज्याचे स्वप्न पाहिले. याच पार्श्वभूमीवर १६३० मध्ये शिवनेरीवर छत्रपती शिवाजी महाराजांचा जन्म झाला आणि महाराष्ट्रात <strong>हिंदवी स्वराज्याचा</strong> सूर्योदय झाला.</p>
+      <p>उत्तरेकडच्या व मध्य भागातील दऱ्याखोऱ्यांवर अहमदनगरच्या <strong>निजामशाहीची</strong> सत्ता होती, तर दक्षिणेकडील मैदानांवर विजापूरची <strong>आदिलशाही</strong> राज्य करत होती. या दोघांच्याही डोक्यावर उत्तरेकडील दिल्लीच्या बलाढ्य <strong>मुघल साम्राज्याची</strong> काळी सावली सतत घोंघावत होती. आणि पश्चिमेला, जिथे सह्याद्री अरबी समुद्राला मिळतो, तिथे तर परकीयांचे झेंडे मोठ्या गर्वाने फडकत होते—गोवा व वसईत <strong>पोर्तुगीज</strong>, जंजिऱ्याच्या समुद्री किल्ल्यावर <strong>सिद्धी</strong>, आणि आपल्या वखारींमागे हळूहळू तोफा जमवणारे इंग्रज व डच व्यापारी!</p>
 
-      <blockquote class="pull-quote">“ज्या वेळी शिवरायांचा जन्म झाला, तेव्हा महाराष्ट्र केवळ एका राजाचीच नव्हे, तर न्याय, स्वाभिमान आणि स्वतःच्या पायावर उभे राहण्याच्या धैर्याची वाट पाहत होता.”</blockquote>
+      <p>जेव्हा-जेव्हा या दोन दूरच्या सुलतानांचे बिनसे, तेव्हा ते लढण्यासाठी महाराष्ट्राचीच सुपीक माती निवडत. रात्रीतून गावे राख होऊन जात. बाजारपेठा सुनसान पडत. प्राचीन मंदिरांचे घंटे शांत झाले होते—जणू कोणीतरी येऊन त्यांना पुन्हा जागे करण्याची वाट पाहत होते.</p>
+
+      <h2>शूर वीरांची तीच मोठी शोकांतिका</h2>
+      <p>पण सर्वात मोठे दुःख हे नव्हते की परकीय खूप बलाढ्य होते; सर्वात मोठे दुःख हे होते की महाराष्ट्राचेच शूर वीर आंधळे झाले होते. सह्याद्रीच्या कुशीत कमी शौर्य नव्हते—<strong>वेरूळचे भोसले</strong>, <strong>सिंदखेडचे जाधव</strong>, <strong>फलटणचे निंबाळकर</strong>, <strong>मुधोळचे घोरपडे</strong>, <strong>जावळीचे मोरे</strong>—एका एका घराण्यात असे वीर होते की ते आपल्या एका चढाईत शत्रूची फौज उधळून लावू शकत होते.</p>
+
+      <p>त्याच संध्याकाळी गावातील एका वाड्याच्या अंधाऱ्या चौकात दोन तरुण मराठा सरदार एका छोट्याशा जमिनीच्या तुकड्यावरून—म्हणजेच आपल्या <em>वतनावरून</em>—एकमेकांवर तुटून पडले होते. दोघांचेही हात तलवारीच्या मुठीवर गेले होते.</p>
+
+      <p>“ती शिवार माझ्या आजोबांच्या वतनाची आहे!” एकजण संतापाने ओरडला. “गरज पडली तर आदिलशहाकडून दहा स्वार आणीन आणि तुझं गाव जाळून टाकीन!”</p>
+
+      <p>“जा, आणून दाखव!” दुसरा थुंकून म्हणाला. “माझ्याकडेही निजामशाहीचं पत्र आलंय. उद्या सकाळपर्यंत तुझा वाडा माझ्या ताब्यात नसेल तर नाव बदलून ठेवीन!”</p>
+
+      <p>कोपऱ्यात बसलेले म्हातारे पाटील थकलेल्या डोळ्यांनी हे सगळे पाहत होते. त्यांना माहित होते की सुलतानांना हेच हवे होते. जोपर्यंत हे मराठी सिंह एका गावाच्या वतनासाठी आणि खोट्या मानासाठी एकमेकांचे गळे धरतील, तोपर्यंत त्यांना कधीच कळणार नाही की संपूर्ण जंगल परकीयांच्या ताब्यात गेले आहे!</p>
+
+      <h2>अंधारातला आशेचा छोटासा दिवा</h2>
+      <p>सूर्यास्त झाल्यावर दरोडेखोर आणि लुटारू फौजांच्या भीतीने गावाची वेश कडीकुलपात बंद झाली. मंदिराच्या दगडी पायऱ्यांवर एका छोट्याशा पणतीचा मंद प्रकाश पसरला होता. दिवसभर राबून थकलेले चार-दोन ग्रामस्थ तिथे जमले होते. एका म्हाताऱ्या बुवांनी एकतारा हातात घेतला आणि हळुवार आवाजात <strong>संत तुकाराम</strong> व <strong>संत ज्ञानेश्वरांचा</strong> अभंग आळवला.</p>
+
+      <p>दरबारातील कठीण फारसी भाषेत नाही, तर स्वतःच्या आईच्या साध्या, गोड <strong>मराठी भाषेत</strong> ते अभंग त्यांना सांगत होते की देवाने तुम्हाला आयुष्यभर गुलाम राहण्यासाठी जन्माला घातलेले नाही. पंढरपूरपासून सह्याद्रीच्या दुर्गम शिखरांपर्यंत महाराष्ट्रातील संत आपल्या कीर्तनांमधून तुटलेली मने पुन्हा जोडत होते—शेतकरी, कुंभार, विणकर आणि स्त्रियांच्या मनात निर्भयतेचे बीज पेरत होते.</p>
+
+      <p>आणि दूर जुन्नरजवळच्या सह्याद्रीत, <strong>शिवनेरीच्या</strong> उंच दगडी तटबंदीआड इतिहास आपले उत्तर तयार करत होता. अवघ्या दोन वर्षांनंतर, फेब्रुवारी १६३० मध्ये वीरमाता जिजाबाई आणि शहाजीराजे भोसले यांच्या पोटी एक असे तेजस्वी बालक जन्माला येणार होते—जो कुठल्याही दूरच्या सिंहासनासमोर मान झुकवणार नव्हता, विखुरलेल्या मराठी सिंहांना एकत्र बांधणार होता, आणि या लांबलचक काळरात्रीचे रूपांतर <strong>हिंदवी स्वराज्याच्या</strong> सोनेरी पहाटेत करणार होता!</p>
+
+      <blockquote class="pull-quote">“माती अश्रूंनी आणि शांततेने भिजलेली होती—जोवर शिवनेरीवरून एका आवाजाने विचारले नाही की, शूर माणसांनी गुडघ्यावर का जगायचे?”</blockquote>
     `
   },
   quiz: [
-    { en: { q: "Which two major Deccan sultanates ruled most of Maharashtra before Shivaji Maharaj?", opts: ["Nizamshahi & Adilshahi", "Cholas & Pandyas", "Mauryas & Guptas", "Marathas & Rajputs"], ans: 0 }, mr: { q: "शिवजन्मापूर्वी महाराष्ट्रात कोणत्या दोन प्रमुख सत्ता होत्या?", opts: ["निजामशाही व आदिलशाही", "चोळ व पांड्य", "मौर्य व गुप्त", "मराठे व राजपूत"], ans: 0 } },
-    { en: { q: "Why did Maratha Sardars fight each other under foreign sultans?", opts: ["To protect hereditary Watans", "For sea trade", "For education", "None"], ans: 0 }, mr: { q: "मराठा सरदार परकीय सुलतानांच्या झेंड्याखाली आपापसांत का लढत असत?", opts: ["वतनांच्या मोहापायी", "समुद्र व्यापारासाठी", "शिक्षणासाठी", "यापैकी नाही"], ans: 0 } }
+    { en: { q: "Which tragic weakness kept Maratha Sardars fighting each other?", opts: ["Attachment to hereditary Watans", "Lack of weapons", "Sea trade", "None"], ans: 0 }, mr: { q: "कोणत्या कमजोरीमुळे मराठी सरदार आपापसांतच लढत होते?", opts: ["वतनांचा मोह", "शस्त्रांची कमतरता", "समुद्र व्यापार", "यापैकी नाही"], ans: 0 } }
   ]
 };
 
 const idx = window.chaptersData.findIndex(c => c.id === "ch01");
-if (idx >= 0) window.chaptersData[idx] = ch01Full;
-else window.chaptersData.unshift(ch01Full);
+if (idx >= 0) window.chaptersData[idx] = ch01Pratilipi;
+else window.chaptersData.unshift(ch01Pratilipi);
