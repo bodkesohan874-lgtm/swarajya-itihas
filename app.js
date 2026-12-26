@@ -479,7 +479,9 @@ renderAll = function () {
   // injectDailyQuote removed
 };
 
-);
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
 
@@ -586,12 +588,14 @@ renderFooter();
 (function(){ const q = document.getElementById('daily-quote-box'); if(q) q.remove(); })();
 
 
-// Unregister any old Service Workers & clear caches (offline mode disabled)
+// Unregister any old Service Workers & clear caches
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.getRegistrations().then(regs => {
-    regs.forEach(r => r.unregister());
+  navigator.serviceWorker.getRegistrations().then(function(regs) {
+    regs.forEach(function(r) { r.unregister(); });
   });
 }
 if ("caches" in window) {
-  caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+  caches.keys().then(function(keys) {
+    keys.forEach(function(k) { caches.delete(k); });
+  });
 }
