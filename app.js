@@ -599,3 +599,25 @@ if ("caches" in window) {
     keys.forEach(function(k) { caches.delete(k); });
   });
 }
+
+// ===== READING TIME BADGE =====
+function injectReadTime() {
+  const lead = document.querySelector(".chapter-lead, .paper-lead, #ch-lead");
+  const body = document.querySelector(".chapter-body, .paper-body, #ch-body, .paper");
+  if (!body || document.getElementById("read-time-badge")) return;
+  const words = (body.innerText || "").trim().split(/\s+/).filter(Boolean).length;
+  const mins = Math.max(1, Math.round(words / 180));
+  const badge = document.createElement("div");
+  badge.id = "read-time-badge";
+  badge.className = "read-time-badge";
+  badge.textContent = (currentLang === "en" ? `📖 ~${mins} min read` : `📖 ~${mins} मिनिटे वाचन`);
+  if (lead && lead.parentNode) lead.parentNode.insertBefore(badge, lead.nextSibling);
+}
+if (typeof renderAll === "function") {
+  const _origRenderAllRT = renderAll;
+  renderAll = function () {
+    _origRenderAllRT();
+    setTimeout(injectReadTime, 50);
+  };
+}
+setTimeout(injectReadTime, 120);

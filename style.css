@@ -282,3 +282,17 @@ body {
   #back-to-top { right: 14px; bottom: 16px; width: 40px; height: 40px; }
 }
 @media print { .royal-footer { display: none !important; } }
+
+/* ===== READING TIME BADGE ===== */
+.read-time-badge {
+  display: inline-block;
+  margin-top: 0.45rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-family: "Inter", "Noto Sans Devanagari", sans-serif;
+  background: rgba(139, 37, 0, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(139, 37, 0, 0.28);
+  font-weight: 600;
+}
