@@ -275,4 +275,52 @@
       desc: "मराठा सरदारांमधील अंतर्गत कलह आणि ब्रिटिश ईस्ट इंडिया कंपनीची 'फोडा आणि राज्य करा' ही नीती व आधुनिक तोफखाना यामुळे १८१७–१८१८ मधील तिसऱ्या अँग्लो-मराठा युद्धात मराठ्यांचा पराभव झाला. १८१८ मध्ये पुण्याचा पाडाव होऊन पेशवाईचा अस्त झाला आणि भारतात ब्रिटिश सत्ता सुरू झाली; तरीही हिंदवी स्वराज्याची प्रेरणा आजही अजरामर आहे."
     }
   }
+  ,{
+    era: "1",
+    year: "~1595",
+    en: {
+      title: "Maloji Raje Bhosale — Foundation of Bhosale Prestige",
+      desc: "Maloji Raje Bhosale, grandfather of Chhatrapati Shivaji Maharaj, earned great respect as a brave Maratha sardar in the Nizamshahi Sultanate. His rising influence and the grant of the Pune and Supe jagirs laid the strong early foundation for the Bhosale lineage before Shahaji Raje's era."
+    },
+    mr: {
+      title: "मालोजीराजे भोसले — भोसले घराण्याच्या प्रतिष्ठेचा पाया",
+      desc: "छत्रपती शिवाजी महाराजांचे आजोबा मालोजीराजे भोसले यांनी निजामशाहीत पराक्रमी सरदार म्हणून मोठा नावलौकिक मिळवला. त्यांना मिळालेली पुणे व सुपे जहागिरी हीच पुढे शहाजीराजे आणि शिवरायांच्या स्वराज्य स्थापनेची भक्कम पायाभरणी ठरली."
+    }
+  },
+  {
+    era: "2",
+    year: "1648",
+    en: {
+      title: "Capture of Lohagad & Strengthening of Maval Forts",
+      desc: "As young Shivaji Maharaj expanded his control across the Maval region, he captured strategic forts like Lohagad guarding the Bor Ghat trade route between Pune and Konkan. This secured vital supply lines and established early Maratha dominance over the Sahyadri passes."
+    },
+    mr: {
+      title: "लोहगड जिंकला व मावळ प्रांतातील किल्ल्यांचे बळकटीकरण",
+      desc: "स्वराज्य विस्ताराच्या सुरुवातीच्या काळात शिवरायांनी पुणे आणि कोकणाला जोडणाऱ्या बोरघाटावर लक्ष ठेवणारा लोहगड जिंकला. यामुळे व्यापारी मार्ग आणि सह्याद्रीतील घाटमाथ्यांवर स्वराज्याचे भक्कम नियंत्रण प्रस्थापित झाले."
+    }
+  },
+  {
+    era: "3",
+    year: "1672",
+    en: {
+      title: "Battle of Salher — First Open-Field Victory Against the Mughals",
+      desc: "Fought near Salher fort in Nashik district, this historic battle saw the Maratha forces led by Peshwa Moropant Pingle and Sarsenapati Prataprao Gujar defeat a massive Mughal army in an open-field engagement. It proved that the Marathas could decisively beat imperial forces outside mountain guerrilla warfare."
+    },
+    mr: {
+      title: "साल्हेरची लढाई — मुघलांवर उघड्या मैदानातील पहिला मोठा विजय",
+      desc: "नाशिक जिल्ह्यातील साल्हेर किल्ल्याजवळ झालेल्या या ऐतिहासिक लढाईत पेशवे मोरोपंत पिंगळे आणि सरसेनापती प्रतापराव गुजर यांच्या नेतृत्वाखाली मराठ्यांनी बलाढ्य मुघल सेनेचा उघड्या मैदानावर दारुण पराभव केला. गनिमी काव्यापलीकडे जाऊनही मराठे साम्राज्यशाही सेनेला हरवू शकतात, हे या विजयाने सिद्ध केले."
+    }
+  },
+  {
+    era: "3",
+    year: "1677-1678",
+    en: {
+      title: "Dakshin Digvijay — The Great Southern Campaign",
+      desc: "Chhatrapati Shivaji Maharaj marched deep into southern India, securing strategic forts like Jinji and Vellore and forging alliances in Tamil Nadu and Karnataka. This southern stronghold later saved Hindavi Swaraj during the 27-year War of Independence under Chhatrapati Rajaram Maharaj."
+    },
+    mr: {
+      title: "दक्षिण दिग्विजय मोहीम",
+      desc: "छत्रपती शिवाजी महाराजांनी दक्षिण भारतात मोठी मोहीम काढून जिंजी आणि वेल्लोरसारखे अभेद्य किल्ले स्वराज्यात सामील केले. पुढे छत्रपती राजाराम महाराजांच्या काळात २७ वर्षांच्या स्वातंत्र्ययुद्धात हीच दक्षिणेतील फळी स्वराज्याचे रक्षण करणारी ठरली."
+    }
+  }
 ];
