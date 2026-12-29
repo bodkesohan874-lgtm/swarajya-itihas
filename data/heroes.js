@@ -63,4 +63,76 @@
     en: { name: "Punyashlok Ahilyabai Holkar (1725–1795)", badge: "Philosopher Queen", desc: "Just and visionary ruler of Indore celebrated for public welfare, building ghats, wells, roads, and restoring historic temples across India." },
     mr: { name: "पुण्यश्लोक अहिल्याबाई होळकर (१७२५–१७९५)", badge: "लोककल्याणकारी राणी", desc: "न्यायप्रिय राज्यकारभार, रस्ते, विहिरी, घाट आणि देशभरातील प्राचीन मंदिरांच्या जीर्णोद्धारासाठी आजही वंदनीय असलेल्या महान राणी." }
   }
+  ,{
+    en: {
+      name: "Maloji Raje Bhosale (Grandfather)",
+      role: "Jagirdar of Pune & Supe • Generation -2",
+      full: "Grandfather of Chhatrapati Shivaji Maharaj and a respected Maratha sardar in the Nizamshahi Sultanate. His rising influence and devotion laid the early foundation of the Bhosale family's prestige and jagir in Pune and Supe."
+    },
+    mr: {
+      name: "मालोजीराजे भोसले (आजोबा)",
+      role: "पुणे व सुपे जहागीरदार • पूर्वज पिढी",
+      full: "छत्रपती शिवाजी महाराजांचे आजोबा आणि निजामशाहीतील प्रतिष्ठित मराठा सरदार. त्यांच्या कर्तृत्वामुळे आणि पराक्रमामुळे भोसले घराण्याची प्रतिष्ठा वाढली आणि पुणे-सुपे जहागिरीचा पाया भक्कम झाला."
+    }
+  },
+  {
+    en: {
+      name: "Shahaji Raje Bhosale (Father)",
+      role: "Father of Swarajya Vision",
+      full: "A brilliant military strategist and statesman in the Deccan who defended the Nizamshahi against the Mughals and later served Adilshahi in Bengaluru. He entrusted Pune's administration, the royal seal (Rajmudra), and the vision of Swaraj to Jijabai and young Shivaji."
+    },
+    mr: {
+      name: "शहाजीराजे भोसले (वडील)",
+      role: "स्वराज्य संकल्पनेचे जनक",
+      full: "दख्खनमधील थोर मुत्सद्दी आणि सेनानी. मुघलांविरुद्ध निजामशाही वाचवणारे आणि पुढे बेंगळुरूमध्ये आदिलशाहीचे सरदार असलेले शहाजीराजे यांनीच राजमाता जिजाऊ व बालशिवरायांच्या हाती पुण्याची जहागीर आणि राजमुद्रा सोपवून स्वराज्याची बीजे रोवली."
+    }
+  },
+  {
+    en: {
+      name: "Rajmata Jijau (Mother & Mentor)",
+      role: "Architect of Shivaji Maharaj's Character",
+      full: "Daughter of Lakhuji Jadhav and mother of Chhatrapati Shivaji Maharaj. Raised Shivaji with values of justice, dharma, administration, and freedom, guiding every major decision in the foundation of Hindavi Swaraj."
+    },
+    mr: {
+      name: "राजमाता जिजाऊ (मातोश्री व मार्गदर्शक)",
+      role: "शिवरायांच्या संस्कार व स्वराज्याच्या प्रेरणादायी शिल्पकार",
+      full: "लखुजी जाधव यांच्या कन्या आणि छत्रपती शिवाजी महाराजांच्या मातोश्री. त्यांनी शिवरायांना न्याय, धर्म, राज्यकारभार आणि स्वाभिमानाचे धडे देऊन हिंदवी स्वराज्याच्या स्थापनेला दिशा दिली."
+    }
+  },
+  {
+    en: {
+      name: "Sarsenapati Netaji Palkar",
+      role: "Prati-Shivaji • Commander-in-Chief",
+      full: "The first prominent Sarsenapati of Swaraj's cavalry, famously called 'Prati-Shivaji' (the second Shivaji) for his lightning-fast raids and daring battlefield leadership during early campaigns."
+    },
+    mr: {
+      name: "सरसेनापती नेताजी पालकर",
+      role: "प्रतिशिवाजी • घोडदळाचे पहिले प्रमुख सरसेनापती",
+      full: "स्वराज्याच्या घोडदळाचे पहिले प्रमुख सरसेनापती. त्यांच्या वेगवान मोहिमा आणि अचाट पराक्रमामुळे त्यांना 'प्रतिशिवाजी' म्हणून ओळखले जात असे."
+    }
+  },
+  {
+    en: {
+      name: "Sarsenapati Hambirrao Mohite",
+      role: "Chief Commander • Brother of Soyarabai",
+      full: "Appointed Sarsenapati during the coronation era. His decisive support after Maharaj's passing ensured the smooth ascension of Chhatrapati Sambhaji Maharaj. He fought fiercely against Mughal forces until his martyrdom in 1687."
+    },
+    mr: {
+      name: "सरसेनापती हंबीरराव मोहिते",
+      role: "स्वराज्याचे सरसेनापती",
+      full: "राज्याभिषेकाच्या काळात सरसेनापती म्हणून नियुक्त. शिवरायांच्या निधनानंतर त्यांनी घेतलेल्या ठाम भूमिकेमुळे छत्रपती संभाजी महाराजांना गादी सुरक्षितपणे मिळाली. १६८७ पर्यंत त्यांनी मुघलांविरुद्ध अखंड लढा देत वीरमरण पत्करले."
+    }
+  },
+  {
+    en: {
+      name: "Yesaji Kank",
+      role: "Sarnobat of Infantry (Paga) • Childhood Companion",
+      full: "One of Shivaji Maharaj's closest childhood companions who took the oath of Swaraj at Raireshwar. Served as the Sarnobat (chief commander) of the infantry and remained fiercely loyal throughout his life."
+    },
+    mr: {
+      name: "येसाजी कंक",
+      role: "पायदळाचे सरनोबत • बालपणीचे सवंगडी",
+      full: "रायरेश्वरावर स्वराज्याची शपथ घेणाऱ्या शिवरायांच्या अगदी जवळच्या बालपणीच्या सवंगड्यांपैकी एक. त्यांनी स्वराज्याच्या पायदळाचे सरनोबत म्हणून आयुष्यभर अतुलनीय निष्ठा आणि पराक्रम गाजवला."
+    }
+  }
 ];

@@ -194,4 +194,69 @@
       full: "पुण्याच्या उत्तरेकडील ऐतिहासिक भुईकोट किल्ला. १६६० मध्ये फिरंगोजी नरसाळा यांनी शाहिस्तेखानाच्या अफाट फौजेविरुद्ध दोन महिने झुंज देऊन अतुलनीय निष्ठा दाखवली."
     }
   }
+  ,{
+    type: "hill",
+    en: {
+      name: "Lohagad Fort",
+      info: "Pune District (Lonavala) • Hill Fort",
+      full: "Strategic hill fort overlooking the Bor Ghat trade route between Pune and Konkan. Captured by Shivaji Maharaj in 1648, surrendered under the Treaty of Purandar (1665), and recaptured in 1670. Famous for Vinchukata (Scorpion's Tail) fortification and four strong gates."
+    },
+    mr: {
+      name: "किल्ले लोहगड",
+      info: "पुणे जिल्हा (लोणावळा) • डोंगरी किल्ला",
+      full: "पुणे आणि कोकणाला जोडणाऱ्या बोरघाटावर लक्ष ठेवणारा महत्त्वाचा डोंगरी किल्ला. १६४८ मध्ये शिवरायांनी तो जिंकला, १६६५ च्या पुरंदर तहात गेला आणि १६७० मध्ये पुन्हा स्वराज्यात आणला. येथील विंचूकाटा (माची) आणि चार मजबूत दरवाजे प्रसिद्ध आहेत."
+    }
+  },
+  {
+    type: "sea",
+    en: {
+      name: "Murud-Janjira Fort",
+      info: "Raigad District • Sea Fort",
+      full: "An unconquered island sea fort built by the Siddis in the Arabian Sea. Despite repeated sieges by Chhatrapati Shivaji Maharaj and Sambhaji Maharaj, it remained impregnable; to counter it, Maharaj built the Padmadurg (Kasa) sea fort nearby."
+    },
+    mr: {
+      name: "किल्ले मुरुड-जंजिरा",
+      info: "रायगड जिल्हा • जलदुर्ग",
+      full: "अरबी समुद्रातील सिद्धींचा अजिंक्य जलदुर्ग. छत्रपती शिवाजी महाराज आणि संभाजी महाराजांनी अनेक मोहिमा करूनही हा किल्ला जिंकता आला नाही; त्याला शह देण्यासाठी शिवरायांनी जवळच पद्मदुर्ग (कासा) जलदुर्ग बांधला."
+    }
+  },
+  {
+    type: "hill",
+    en: {
+      name: "Salher Fort",
+      info: "Nashik District • Hill Fort",
+      full: "The highest fort in the Sahyadri range (after Kalsubai peak) and site of the historic Battle of Salher (1672), where the Marathas led by Moropant Pingle and Prataprao Gujar defeated a massive Mughal army in an open-field battle."
+    },
+    mr: {
+      name: "किल्ले साल्हेर",
+      info: "नाशिक जिल्हा • डोंगरी किल्ला",
+      full: "सह्याद्रीतील सर्वात उंच किल्ल्यांपैकी एक. १६७२ मधील ऐतिहासिक साल्हेरची लढाई येथेच झाली, जिथे मोरोपंत पिंगळे आणि प्रतापराव गुजर यांच्या नेतृत्वाखाली मराठ्यांनी मुघल सेनेचा उघड्या मैदानावर मोठा पराभव केला."
+    }
+  },
+  {
+    type: "hill",
+    en: {
+      name: "Ajinkyatara Fort",
+      info: "Satara • Hill Fort",
+      full: "Overlooking Satara city, captured by Shivaji Maharaj in 1673. Later served as a crucial stronghold and capital during the reigns of Chhatrapati Rajaram Maharaj, Maharani Tarabai, and Chhatrapati Shahu Maharaj."
+    },
+    mr: {
+      name: "किल्ले अजिंक्यतारा",
+      info: "सातारा • डोंगरी किल्ला",
+      full: "साताऱ्याच्या डोंगरावर असलेला हा किल्ला शिवरायांनी १६७३ मध्ये जिंकला. पुढे छत्रपती राजाराम महाराज, महाराणी ताराबाई आणि छत्रपती शाहू महाराज यांच्या काळात हा स्वराज्याचे महत्त्वाचे केंद्र व राजधानी ठरला."
+    }
+  },
+  {
+    type: "hill",
+    en: {
+      name: "Devgiri / Daulatabad Fort",
+      info: "Chhatrapati Sambhajinagar • Hill Fort",
+      full: "Originally built by the Yadava dynasty, famous for its complex defense layers, moat, and Andhari dark passage. Historically significant as the seat of Maratha-era nobility and Deccan politics before the rise of Hindavi Swaraj."
+    },
+    mr: {
+      name: "किल्ले देवगिरी (दौलताबाद)",
+      info: "छत्रपती संभाजीनगर • डोंगरी किल्ला",
+      full: "यादव काळातील अत्यंत अभेद्य किल्ला. खोल खंदक, अनेक तटबंदी आणि अंधारी मार्ग ही याची वैशिष्ट्ये. हिंदवी स्वराज्याच्या उदयापूर्वीच्या दख्खनच्या आणि मराठा सरदारांच्या राजकारणात याचे मोठे महत्त्व होते."
+    }
+  }
 ];
